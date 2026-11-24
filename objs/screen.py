@@ -31,6 +31,7 @@ class Screen(UIObject):
     def draw(self):
         super().draw()
 
-        for c in self.getchildren(): c.draw()
+        for c in self.getchildren(): c.draw(flush=False)
+        u.ssw()
     
     def erase(self): u.clrscreen()

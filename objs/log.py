@@ -40,7 +40,7 @@ class Log(UIObject):
 
     def addvalue(self,v:str|int): self.value.append(str(v))
 
-    def draw(self,v=None):
+    def draw(self,v=None,flush:bool=True):
         super().draw()
 
         if v is not None: self.value = v
@@ -49,7 +49,7 @@ class Log(UIObject):
             k = self.value[(len(self.value) - 1)-i]
             u.ssw(f'{Cursor.goto(self.y-i,self.x)}{self.bgcolor}{self.color}{k}{' '*(self.w-len(k))}{SGR.RESET}',flush=False)
         
-        u.ssw()
+        u.ssw(flush=flush)
     
     def focus(self):
         super().focus()

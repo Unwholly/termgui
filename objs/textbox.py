@@ -36,13 +36,13 @@ class Textbox(UIObject):
     def pause(self): self.eye.pause()
     def unpause(self): self.eye.unpause()
 
-    def draw(self,v=None):
+    def draw(self,v=None,flush:bool=True):
         super().draw()
 
         if v is not None: self.value = v
 
         # utils.ssw(f'{self.bgcolor}{self.value}{Color.OFF}')
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.eye.pos())}')
+        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.eye.pos())}',flush=flush)
     
     def focus(self):
         super().focus()

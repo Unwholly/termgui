@@ -4,14 +4,9 @@ import ui
 from ansicli import Color
 import shutil
 
-# u.ssw(f'{ac.Color.RED}{ac.BgColor.GREEN}Hello!{' '*5}{ac.Cursor.right(5)}a{ac.SGR.RESET}')
-
 u.clrscreen()
 
 ts = shutil.get_terminal_size()
-#ts.fire
-
-# win = ui.Div(0,0,ts.columns,ts.lines)
 
 #TODO later ... stuff like Pos.BOTTOM or wtvr.. yk
 
@@ -35,8 +30,6 @@ screencli.addchildren(p,t,l)
 hw = ui.String(0,0,'HellOwOrld!')
 screendiag = ui.Screen(hw)
 
-is_diag = False
-
 def togdiag():
     if screendiag.isactive():
         screencli.setactive()
@@ -56,8 +49,5 @@ p.draw()
 t.draw()
 
 t.focus()
-
-
-t.f = test
 
 while True:pass

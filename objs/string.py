@@ -10,9 +10,9 @@ class String(UIObject):
         self.bgcolor = bgcolor
         self.value = str(v)
     
-    def draw(self):
+    def draw(self,flush:bool=True):
         super().draw()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{SGR.RESET}')
+        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{SGR.RESET}',flush=flush)
     
     def erase(self): pass
