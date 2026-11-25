@@ -6,19 +6,23 @@ from .cli import CLI
 
 class String(UIObject):
     def __init__(self,parent:UIObject|CLI, value:str|int=""):
-        self.value = str(value)
-
         super().__init__(
             parent,
             style = CA(
-                w = len(self.value),
+                w = len(value),
                 h = 1
             )
         )
 
-    def draw(self,flush:bool=True):
-        super().draw()
+        self.value = str(value)
+    
+    def _draw(self,flush:bool=True):
+        super()._draw()
 
         u.ssw(f'{Cursor.goto(self.y,self.x)}{self.value}{SGR.RESET}',flush=flush)
+    
+    def draw(self,flush:bool=True):
+        if not self.hidden:
+            self._draw(flush)
     
     def erase(self): pass

@@ -1,20 +1,29 @@
 import shutil
 from .uistyle import UIStyle
 from .cli import CLI
+from .utils import Utils as u
+from ansicli import Ansi, Cursor
 
 class UIObject:
     def __init__(self,parent = None,style:UIStyle=None):
         self.parent = parent
+        self.id = 0
+        self.idcounter = -1
         if style == None:
             self.setstyle(UIStyle())
         else:
             self.setstyle(style)
         
+        self.value = None
+
+        self.hidden = False
+        
         if self.parent is not None:
             self.style.rel(self.parent)
-            self.parent.addchild(self)
+            self.childid = self.parent.addchild(self)
 
         self.children = []
+        self.childmap = {}
     
     def size(self, **kw):
         self.style.size(**kw)
@@ -43,14 +52,42 @@ class UIObject:
         self.w = self.style.w
         self.h = self.style.h
 
-    def draw(self):
-        for c in self.children:
+    def _draw(self):
+        for c in self.getchildren():
             c.draw()
+    
+    def draw(self):
+        if not self.hidden:
+            self._draw()
+    
+    def erase(self): u.ssw(f'{Cursor.goto(self.x,self.y)}{f'{' '*self.w}{Ansi.LF}{Ansi.CR}'*self.h}')
 
-    def addchild(self, c): self.children.append(c)
+    def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
+    def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
+    def getchildren(self): return [self.childmap[cid] for cid in self.children]
 
+    def addchild(self, c)->int:
+        self.idcounter += 1
+        self.children.append(str(self.idcounter))
+        self.childmap[str(self.idcounter)] = c
+        return self.idcounter
+    def removechild(self, cid:str|int):
+        self.children.pop(self.children.index(str(cid)))
+        del self.childmap[str(cid)]
+        # self.childmap[cid] = None
+    def remove(self):
+        self.parent.removechild(self.cid)
+
+    def hide(self):
+        self.hidden = True
+        self.erase()
+    def show(self):
+        self.hidden = False
+        self.draw()
     def focus(self): CLI.getcli().focus(self)
     def isfocused(self): return CLI.getcli().isfocused(self)
+
+    def getvalue(self): return self.value 
 
     def getx(self)->int: return self.x
     def gety(self)->int: return self.y

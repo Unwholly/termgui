@@ -25,7 +25,7 @@ class Textbox(UIObject):
 
     def _inschar(self,ch:str): self.value = self.value[:self.i] + ch + self.value[self.i:]
 
-    def _onupdate(self, v):
+    def _oninput(self, v):
         self.draw(v)
         if self.oninput is not None: self.oninput(v)
     
@@ -52,14 +52,15 @@ class Textbox(UIObject):
                     self._inschar(key)
                     self.i += 1
             
-            self._onupdate(self.value)
+            self._oninput(self.value)
 
-    def draw(self,v=None,flush:bool=True):
-        super().draw()
-
+    def _draw(self,v=None,flush:bool=True):
         if v is not None: self.value = v
 
         u.ssw(f'{Cursor.goto(self.y,self.x)}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.cpos()+1)}',flush=flush)
+    def draw(self,v=None,flush:bool=True):
+        if not self.hidden:
+            self._draw(v,flush)
     
     def focus(self):
         super().focus()

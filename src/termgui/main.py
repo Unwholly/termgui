@@ -4,42 +4,34 @@ from objs.string import String
 from objs.log import Log
 from objs.frame import Frame
 from objs.uistyle import UIStyle
+from objs.navopt import Navopt
 
 from objs.utils import Utils as u
 
 u.clrscreen()
-
-username = 'Jan'
-
 cli = CLI()
 
-log = Log(cli)
-# log.pos(x=0,y=0,dir=UIStyle.TOPLEFT)
-log.size(w=20, h=6)
+def sub(v):
+    opt.hide()
+    s = String(cli, value=v)
+    s.pos(dir=UIStyle.BOTTOMLEFT)
 
-# print(log.getx(), log.gety(), log.getw(), log.geth())
-# # # # 
-# 1/0
+    s.draw()
 
-def sub(v:str):
-    log.log(v)
+    # opt.focus()
 
-# f = Frame(cli)
-# f.size(w=10,h=5)
-# f.pos(x=50, dir=UIStyle.BOTTOMRIGHT)
-# str1 = String(f, value="Hello W")
-# str1.pos(dir=UIStyle.TOPRIGHT)
+opt = Navopt(cli, onsubmit=sub)
+opt.size(w=20, h=3)
 
-txt = Textbox(cli, onsubmit=sub)
-txt.size(w=cli.getw(), h=1)
-txt.pos(dir=UIStyle.BOTTOMLEFT)
+o1 = String(opt, value="Option 1")
+o2 = String(opt, value="Option 2")
+o3 = String(opt, value="Option 3")
+o4 = String(opt, value="Option 4")
+o5 = String(opt, value="Option 5")
+o6 = String(opt, value="Option 6")
 
-txt.focus()
+opt.focus()
+
 
 cli.draw()
-
-# def kphandle(key): print(key)
-
-# cli.listento(CLI.EVENT_KEYPRESS, kphandle)
-
 cli.start()

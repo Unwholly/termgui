@@ -16,9 +16,13 @@ class CLI:
         self.x = 0
         self.y = 0
 
+        self.idcounter = -1
         self.children = []
+        self.childmap = {}
 
         self.isrunning = False
+        self.stopflag = False
+        self.hidden = False
 
         self.focused = None
         self.ee = EventEmitter()
@@ -37,20 +41,38 @@ class CLI:
     def listento(self, event:str, handler):
         self.ee.on(event, handler)
         
-    def addchild(self, c): self.children.append(c)
+    def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
+    def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
+    def getchildren(self): return [self.childmap[cid] for cid in self.children]
+
+    def addchild(self, c)->int:
+        self.idcounter += 1
+        self.children.append(str(self.idcounter))
+        self.childmap[str(self.idcounter)] = c
+        return self.idcounter
+    def removechild(self, cid:str|int):
+        self.children.pop(self.children.index(str(cid)))
+        del self.childmap[str(cid)]
+        # self.childmap[cid] = None
+    def remove(self):
+        self.parent.removechild(self.cid)
     
     def getx(self)->int: return self.x
     def gety(self)->int: return self.y
     def getw(self)->int: return self.w
     def geth(self)->int: return self.h
 
-    def draw(self):
-        for c in self.children:
+    def _draw(self):
+        for c in self.getchildren():
             c.draw()
+        
+    def draw(self):
+        if not self.hidden: 
+            self._draw()
     
     def _thread_loop(self):
         try:
-            while True:
+            while not self.stopflag:
                 key = rc.readkey()
 
                 self.ee.emit('keypress', key)
@@ -58,9 +80,13 @@ class CLI:
             self.isrunning = False
 
     def _startlistener(self):
-        listener = Thread(target=self._thread_loop)
+        self.listener = Thread(target=self._thread_loop)
         self.isrunning = True
-        listener.start()
+        self.listener.start()
 
     def start(self):
         self._startlistener()
+    
+    def stop(self):
+        if self.isrunning:
+            self.stopflag = True
