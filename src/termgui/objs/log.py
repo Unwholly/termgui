@@ -2,9 +2,10 @@ from .uiobject import UIObject
 from ansicli import Color, BgColor, Cursor, Erase, SGR, Ansi
 from .utils import Utils as u
 import shutil
+from .cli import CLI
 
 class Log(UIObject):
-    def __init__(self,parent:UIObject,onlog=None):
+    def __init__(self,parent:UIObject|CLI,onlog=None):
         super().__init__(parent=parent)
 
         self.value = []

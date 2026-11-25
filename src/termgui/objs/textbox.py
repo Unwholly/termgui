@@ -7,7 +7,7 @@ from .cli import CLI
 import readchar as rc
 
 class Textbox(UIObject):
-    def __init__(self,parent:UIObject, oninput=None,onsubmit=None):
+    def __init__(self,parent:UIObject|CLI, oninput=None,onsubmit=None):
         super().__init__(parent=parent)
 
         self.value = ''
