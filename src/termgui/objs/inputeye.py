@@ -1,6 +1,3 @@
-# from pynput import keyboard
-# from pynput.keyboard import Key
-import pywinctl
 import readchar as rc
 from threading import Thread
 from pyee.base import EventEmitter
@@ -12,12 +9,6 @@ class InputEye:
 
         self._onsumbit = self.valueevent
         self._onupdate = self.valueevent
-
-        try:
-            self.window = pywinctl.getActiveWindowTitle()
-        except:
-            # Linux?
-            self.window = ''
 
         self.paused = False
 
@@ -37,19 +28,13 @@ class InputEye:
     
     def valueevent(self, value:str): pass
 
-    def isopen(self):
-        try:
-            return pywinctl.getActiveWindowTitle() == self.window
-        except:
-            return True
-
     def inschar(self,ch:str): self.value = self.value[:self.i] + ch + self.value[self.i:]
 
     def pos(self)->int: return self.i#e (selfie)
     def _selfi(self)->int:return self.pos()
 
     def on_press(self, key):
-        if self.isopen() and not self.paused:
+        if not self.paused:
             match key:
                 # case rc.key.space:
                 #     self.inschar(' ')
@@ -82,17 +67,7 @@ class InputEye:
         except KeyboardInterrupt:
             self.isrunning = False
 
-    # idk lol
-    # def on_release(self, key):
-    #     if self.isopen() and not self.paused:
-    #         if key == keyboard.Key.esc:
-    #             # Stop listener
-    #             return False
-
     def startlistener(self):
         listener = Thread(target=self.thread_loop)
         self.isrunning = True
         listener.start()
-
-    # def stop(self):
-    #     raise keyboard.Listener.StopException()

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "termgui"
+version = "0.0.1"
+authors = [
+  { name="Unwholly", email="" },
+]
+description = "Terminal GUI"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+[project.url]
+Homepage = "https://github.com/unwholly/termgui"
+Issues = "https://github.com/unwholly/termgui/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/termgui"]

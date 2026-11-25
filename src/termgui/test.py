@@ -1,6 +1,6 @@
 import ansicli as ac
-from objs.utils import Utils as u
-import ui
+from src.termgui.objs.utils import Utils as u
+import src.termgui.ui as ui
 from ansicli import Color
 import shutil
 
