@@ -1,70 +1,67 @@
 from .uiobject import UIObject
 from ansicli import Color, BgColor, Cursor, Erase, SGR, Ansi
 from .utils import Utils as u
-from .inputeye import InputEye
 import shutil
+from .uistyle import UIStyle as CA
+from .cli import CLI
+import readchar as rc
 
 class Textbox(UIObject):
-    def __init__(self,x:int,y:int,w:int,fillchar=' ',textcolor=Color.BLACK,bgcolor=BgColor.WHITE):
-        super().__init__(x,y)
-
-        if w < 0:
-            if w == -1:
-                self.w = shutil.get_terminal_size().columns - self.x
-            else:
-                self.w = shutil.get_terminal_size().columns + (w + 1)
-        else:
-            self.w = w
-
-        # if self.y == -1: self.y = shutil.get_terminal_size().lines
-
-        self.color = textcolor
-        self.bgcolor = bgcolor
-        self.fillchar = fillchar
+    def __init__(self,parent:UIObject, oninput=None,onsubmit=None):
+        super().__init__(parent=parent)
 
         self.value = ''
 
-        self.eye = InputEye()
+        self.fillchar = ' '
+        
+        CLI.getcli().listento(CLI.EVENT_KEYPRESS, self.onpress)
 
-        self.onupdate(self.draw)
+        self.oninput = oninput
+        self.onsubmit = onsubmit
 
-        self.tsize = shutil.get_terminal_size()
+        self.i = 0
+
+    def cpos(self)->int: return self.i
+
+    def _inschar(self,ch:str): self.value = self.value[:self.i] + ch + self.value[self.i:]
+
+    def _onupdate(self, v):
+        self.draw(v)
+        if self.oninput is not None: self.oninput(v)
     
-    def onsubmit(self, f): self.eye.onsubmit(f)
-    def onupdate(self, f): self.eye.onupdate(f)
+    def _onsubmit(self, v):
+        if self.onsubmit is not None: self.onsubmit(v)
 
-    def pause(self): self.eye.pause()
-    def unpause(self): self.eye.unpause()
+    def onpress(self, key):
+        if self.isfocused():
+            match key:
+                case rc.key.ENTER:
+                    v=self.value
+                    self.value = ''
+                    self._onsubmit(v)
+                    self.i = 0
+                case rc.key.BACKSPACE:
+                    if len(self.value) > 0:
+                        self.value = self.value[:self.i-1] + self.value[self.i:]
+                        self.i = max(0, self.i-1)
+                case rc.key.LEFT:
+                    self.i = max(0, self.i-1)
+                case rc.key.RIGHT:
+                    self.i = min(len(self.value), self.i+1)
+                case _:
+                    self._inschar(key)
+                    self.i += 1
+            
+            self._onupdate(self.value)
 
     def draw(self,v=None,flush:bool=True):
         super().draw()
 
         if v is not None: self.value = v
 
-        # utils.ssw(f'{self.bgcolor}{self.value}{Color.OFF}')
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.eye.pos())}',flush=flush)
+        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.cpos()+1)}',flush=flush)
     
     def focus(self):
         super().focus()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x+len(self.value))}{self.bgcolor}{self.color}')
-
-    def connect(self, inp:InputEye):
-        pass
-
-    # def onsubmit(self, func):
-    #     def inner():
-    #         # do whatever
-    #         func()
-    #         # do whatever else
-        
-    #     return inner
-    
-    # def upd(self):
-    #     u.ssw(Ansi.CR)
-    #     u.ssw(Erase.ER2EOL)
-    #     u.ssw(self.inp)
-    #     u.ssw(Ansi.CR)
-    #     if self.i > 0: u.ssw(Cursor.right(self.i))
-
-    #     sys.stdout.flush()
+        u.ssw(f'{Cursor.goto(self.y,self.x+len(self.value))}')

@@ -25,7 +25,7 @@ class UIStyle:
     def size(self, w=None,h=None):
         if w is not None: self.w = w
         if h is not None: self.h = h
-        
+
         if self.relo is not None:
             self.rel(self.relo)
             
@@ -56,12 +56,12 @@ class UIStyle:
         self.relo = o
 
         if self._xdir > 0:
-            self.x = o.style.x + self.xrel
+            self.x = o.getx() + self.xrel
         elif self._xdir < 0:
-            self.x = o.style.x + o.style.w - self.w + self.xrel
+            self.x = o.getx() + o.getw() - self.w + self.xrel
         
         if self._ydir > 0:
-            self.y = o.style.y + self.yrel
+            self.y = o.gety() + self.yrel
         elif self._ydir < 0:
-            self.y = o.style.y + o.style.h - self.h + self.yrel
+            self.y = o.gety() + o.geth() - (self.h - 1) + self.yrel
         

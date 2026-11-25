@@ -1,5 +1,6 @@
 import shutil
 from .uistyle import UIStyle
+from .cli import CLI
 
 class UIObject:
     def __init__(self,parent = None,style:UIStyle=None):
@@ -48,7 +49,8 @@ class UIObject:
 
     def addchild(self, c): self.children.append(c)
 
-    def focus(self):pass
+    def focus(self): CLI.getcli().focus(self)
+    def isfocused(self): return CLI.getcli().isfocused(self)
 
     def getx(self)->int: return self.x
     def gety(self)->int: return self.y
