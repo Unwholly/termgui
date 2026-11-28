@@ -5,33 +5,59 @@ from objs.log import Log
 from objs.frame import Frame
 from objs.uistyle import UIStyle
 from objs.navopt import Navopt
+from objs.dropdown import Dropdown
 
 from objs.utils import Utils as u
 
 u.clrscreen()
 cli = CLI()
 
-def sub(v):
-    opt.hide()
-    s = String(cli, value=v)
-    s.pos(dir=UIStyle.BOTTOMLEFT)
+# def sub(v):
+#     # opt.hide()
+#     s = String(cli, value=v)
+#     s.pos(dir=UIStyle.BOTTOMLEFT)
 
-    s.draw()
+#     s.draw()
 
-    # opt.focus()
+#     s.remove()
 
-opt = Navopt(cli, onsubmit=sub)
-opt.size(w=20, h=3)
+#     opt.focus()
 
-o1 = String(opt, value="Option 1")
-o2 = String(opt, value="Option 2")
-o3 = String(opt, value="Option 3")
-o4 = String(opt, value="Option 4")
-o5 = String(opt, value="Option 5")
-o6 = String(opt, value="Option 6")
+# opt = Navopt(
+#     parent=cli,
+#     onsubmit=sub,
+#     options=[
+#         "Option 1",
+#         "Option 2",
+#         "Option 3",
+#         "Option 4",
+#         "Option 5",
+#         "Option 6"
+#     ]
+# )
+# opt.size(w=20, h=3)
 
-opt.focus()
+# opt.focus()
 
+dr = Dropdown(
+    parent=cli,
+    options=[
+        "Option 1",
+        "Option 2",
+        "Option 3",
+        "Option 4",
+    ]
+)
+dr.size(w=20)
+dr.opt.size(w=20,h=3)
+
+dr.focus()
+
+# print(dr.listeners)
+# 1/0
 
 cli.draw()
 cli.start()
+# print(cli.isfocused(dr))
+# print(cli.isfocused(dr.opt))
+# 1/0

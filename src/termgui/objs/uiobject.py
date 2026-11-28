@@ -7,7 +7,7 @@ from ansicli import Ansi, Cursor
 class UIObject:
     def __init__(self,parent = None,style:UIStyle=None):
         self.parent = parent
-        self.id = 0
+        self.cid = 0
         self.idcounter = -1
         if style == None:
             self.setstyle(UIStyle())
@@ -24,6 +24,9 @@ class UIObject:
 
         self.children = []
         self.childmap = {}
+
+        self.listeners = {}
+        # self.listen()
     
     def size(self, **kw):
         self.style.size(**kw)
@@ -60,7 +63,7 @@ class UIObject:
         if not self.hidden:
             self._draw()
     
-    def erase(self): u.ssw(f'{Cursor.goto(self.x,self.y)}{f'{' '*self.w}{Ansi.LF}{Ansi.CR}'*self.h}')
+    def erase(self): u.ssw(f'{u.goto(self.x,self.y)}{f'{' '*self.w}{Ansi.LF}{Ansi.CR}'*self.h}')
 
     def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
@@ -68,6 +71,7 @@ class UIObject:
 
     def addchild(self, c)->int:
         self.idcounter += 1
+        c.cid = self.idcounter
         self.children.append(str(self.idcounter))
         self.childmap[str(self.idcounter)] = c
         return self.idcounter
@@ -84,8 +88,21 @@ class UIObject:
     def show(self):
         self.hidden = False
         self.draw()
-    def focus(self): CLI.getcli().focus(self)
+    def focus(self):
+        CLI.getcli().focus(self)
+        self.listen()
+    def unfocus(self):
+        self.unlisten()
     def isfocused(self): return CLI.getcli().isfocused(self)
+
+    def addlistener(self, e, h): self.listeners[e] = h
+
+    def listen(self):
+        for e, l in self.listeners.items():
+            CLI.getcli().listento(e, l)
+    def unlisten(self):
+        for e, l in self.listeners.items():
+            CLI.getcli().unlisten(e, l)
 
     def getvalue(self): return self.value 
 

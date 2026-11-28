@@ -7,6 +7,7 @@ class CLI:
     instance = None
 
     EVENT_KEYPRESS = 'keypress'
+    EVENT_AFTERKEYPRESS = 'afterkeypress'
 
     def __init__(self) -> None:
         s = shutil.get_terminal_size()
@@ -35,11 +36,15 @@ class CLI:
     def setcli(cls, inst) -> None:
         if cls.getcli() is None:
             cls.instance = inst
-    def isfocused(self, obj): return obj == self.focused
-    def focus(self, obj): self.focused = obj
+    def isfocused(self, obj): return obj is self.focused
+    def focus(self, obj):
+        if self.focused is not None and self.focused is not obj: self.focused.unfocus()
+        self.focused = obj
 
     def listento(self, event:str, handler):
         self.ee.on(event, handler)
+    def unlisten(self, event:str, handler):
+        self.ee.remove_listener(event, handler)
         
     def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
@@ -47,6 +52,7 @@ class CLI:
 
     def addchild(self, c)->int:
         self.idcounter += 1
+        c.cid = self.idcounter
         self.children.append(str(self.idcounter))
         self.childmap[str(self.idcounter)] = c
         return self.idcounter
@@ -76,6 +82,7 @@ class CLI:
                 key = rc.readkey()
 
                 self.ee.emit('keypress', key)
+                self.ee.emit('afterkeypress', key)
         except KeyboardInterrupt:
             self.isrunning = False
 

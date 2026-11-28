@@ -57,7 +57,7 @@ class Textbox(UIObject):
     def _draw(self,v=None,flush:bool=True):
         if v is not None: self.value = v
 
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{Cursor.goto(self.y,self.x+self.cpos()+1)}',flush=flush)
+        u.ssw(f'{u.goto(self.x,self.y)}{self.value}{self.fillchar*(self.w-len(self.value))}{SGR.RESET}{u.goto(self.x+self.cpos(), self.y)}',flush=flush)
     def draw(self,v=None,flush:bool=True):
         if not self.hidden:
             self._draw(v,flush)

@@ -14,7 +14,7 @@ class Div(UIObject):
     def draw(self):
         super().draw()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.bgcolor}{self.color}{self.value}{SGR.RESET}')
+        u.ssw(f'{u.goto(self.x,self.y)}{self.bgcolor}{self.color}{self.value}{SGR.RESET}')
     
     def erase(self): pass
 

@@ -19,7 +19,7 @@ class String(UIObject):
     def _draw(self,flush:bool=True):
         super()._draw()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x)}{self.value}{SGR.RESET}',flush=flush)
+        u.ssw(f'{Cursor.goto(self.y+1,self.x+1)}{self.value}{SGR.RESET}',flush=flush)
     
     def draw(self,flush:bool=True):
         if not self.hidden:
