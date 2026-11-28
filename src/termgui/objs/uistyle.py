@@ -1,4 +1,5 @@
 from .utils import Utils as u
+from ansicli import Color, BgColor
 
 class UIStyle:
     TOPLEFT = 0
@@ -6,9 +7,12 @@ class UIStyle:
     TOPRIGHT = 2
     BOTTOMRIGHT = 3
 
-    def __init__(self,dir=None,x=0,y=0,w=0,h=0) -> None:
+    def __init__(self,dir=None,x=0,y=0,w=0,h=0,color=Color.DEFAULT,bgcolor=BgColor.DEFAULT) -> None:
         if dir is None: dir = UIStyle.TOPLEFT
         self.dir = dir
+
+        self.color = color
+        self.bgcolor = bgcolor
 
         self.relo = None
             

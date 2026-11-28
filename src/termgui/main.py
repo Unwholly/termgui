@@ -9,55 +9,68 @@ from objs.dropdown import Dropdown
 
 from objs.utils import Utils as u
 
+import os
+from pathlib import Path
+
+from datetime import date, datetime
+
+from ansicli import Color, BgColor
+
+# 1/0
+
 u.clrscreen()
 cli = CLI()
 
-# def sub(v):
-#     # opt.hide()
-#     s = String(cli, value=v)
-#     s.pos(dir=UIStyle.BOTTOMLEFT)
+cli.set('path', '.')
 
-#     s.draw()
+def test(v):
+    p = v.split(' ')[0]
+    cli.set('path', str(Path(f'{cli.get('path')}/{p}')))
+    pth = Path(cli.get('path'))
+    if pth.is_dir():
+        # idk.path = str(pth)
+        nav.erase()
+        nav.options = []
+        for c in nav.getchildren():
+            c.remove()
+        # nav.removeallchildren()
+        nav.idcounter = -1
+        nav.scroll = 0
+        nav.i = 0
+        getlist(str(pth))
+        nav.focus()
+        nav.draw()
 
-#     s.remove()
+name = String(cli, value='Name',style=UIStyle(color=Color.CYAN))
+name.pos(x=0,y=0)
 
-#     opt.focus()
+size = String(cli, value='Size',style=UIStyle(color=Color.CYAN))
+size.pos(x=31)
 
-# opt = Navopt(
-#     parent=cli,
-#     onsubmit=sub,
-#     options=[
-#         "Option 1",
-#         "Option 2",
-#         "Option 3",
-#         "Option 4",
-#         "Option 5",
-#         "Option 6"
-#     ]
-# )
-# opt.size(w=20, h=3)
+modif = String(cli, value='Modified',style=UIStyle(color=Color.CYAN))
+modif.pos(x=53)
 
-# opt.focus()
+nav = Navopt(cli, onsubmit=test)
+nav.size(w=69,h=cli.geth()-3)
+nav.pos(y=1)
 
-dr = Dropdown(
-    parent=cli,
-    options=[
-        "Option 1",
-        "Option 2",
-        "Option 3",
-        "Option 4",
-    ]
-)
-dr.size(w=20)
-dr.opt.size(w=20,h=3)
+# nav.addopt('.')
 
-dr.focus()
+def getlist(path):
+    nav.addopt('..')
+    with os.scandir(path) as dir:
+        for i in dir:
+            if i.is_file():
+                st = i.stat()
+                mtime = datetime.fromtimestamp(st.st_mtime)
+                nav.addopt(f'{i.name.ljust(30,' ')} {f'{st.st_size} bytes'.ljust(16,' ')}      {date.strftime(mtime, '%Y-%m-%d %H:%M')}')
+            elif i.is_dir():
+                nav.addopt(f'{i.name.ljust(30,' ')}')
 
-# print(dr.listeners)
-# 1/0
+getlist('.')
+
+nav.focus()
+nav.draw()
 
 cli.draw()
 cli.start()
-# print(cli.isfocused(dr))
-# print(cli.isfocused(dr.opt))
-# 1/0

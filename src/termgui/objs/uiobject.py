@@ -81,6 +81,9 @@ class UIObject:
         # self.childmap[cid] = None
     def remove(self):
         self.parent.removechild(self.cid)
+    def removeallchildren(self):
+        self.childmap = []
+        self.children = []
 
     def hide(self):
         self.hidden = True

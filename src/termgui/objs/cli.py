@@ -21,6 +21,8 @@ class CLI:
         self.children = []
         self.childmap = {}
 
+        self.vars = {}
+
         self.isrunning = False
         self.stopflag = False
         self.hidden = False
@@ -45,6 +47,9 @@ class CLI:
         self.ee.on(event, handler)
     def unlisten(self, event:str, handler):
         self.ee.remove_listener(event, handler)
+    
+    def set(self, var:str, val): self.vars[var] = val
+    def get(self, var:str): return self.vars.get(var)
         
     def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
