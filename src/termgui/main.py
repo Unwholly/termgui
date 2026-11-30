@@ -30,13 +30,13 @@ def test(v):
     if pth.is_dir():
         # idk.path = str(pth)
         nav.erase()
-        nav.options = []
-        for c in nav.getchildren():
-            c.remove()
-        # nav.removeallchildren()
-        nav.idcounter = -1
-        nav.scroll = 0
-        nav.i = 0
+        # nav.options = []
+        # for c in nav.getchildren():
+        #     c.remove()
+        nav.removeallchildren()
+        # nav.idcounter = -1
+        # nav.scroll = 0
+        # nav.i = 0
         getlist(str(pth))
         nav.focus()
         nav.draw()

@@ -88,6 +88,12 @@ class Navopt(UIObject):
 
         c.pos(y=len(self.children))
     
+    def removeallchildren(self):
+        super().removeallchildren()
+        self.options = []
+        self.scroll = 0
+        self.i = 0
+    
     def addopt(self, v):
         self.options.append(v)
         String(parent=self, value=v)
