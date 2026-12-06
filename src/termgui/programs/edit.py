@@ -33,12 +33,14 @@ def main(args:list[str], cli):
         header.style.underline = True
         header.style.dim = True
 
-        editor = Textarea(cli, oninput=lambda e: linenums.follow())
+        editor = Textarea(cli)
+        linenums = LineNumbers(cli, attach=editor)
+        editor.oninput = linenums._follow
+        # editor = Textarea(cli)
         editor.pos(x=5,y=1)
         editor.size(w=cli.getw()-5,h=cli.geth()-1)
         editor.loadlines(lines)
 
-        linenums = LineNumbers(cli, attach=editor)
         linenums.pos(y=1)
         linenums.size(w=5,h=cli.geth()-1)
         linenums.style.dim = True

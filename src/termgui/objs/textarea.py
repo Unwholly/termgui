@@ -108,4 +108,5 @@ class Textarea(UIObject):
     def focus(self):
         super().focus()
 
-        u.ssw(f'{u.goto(self.x+self.col,self.y+self.ln)}')
+        u.ssw(u.goto(self.x+self.col, self.y+(self.ln-self.scroll)))
+        # u.ssw(f'{u.goto(self.x+self.col,self.y+self.ln)}')

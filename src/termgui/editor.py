@@ -22,7 +22,7 @@ import ast
 u.clrscreen()
 cli = CLI()
 
-path = 'src/termgui/test3.py'
+path = 'src/termgui/boot.py'
 lines = []
 
 with open(path,'r') as f:
@@ -40,7 +40,8 @@ with open(path,'r') as f:
 #     print(node)
 
 editor = Textarea(cli)
-editor.size(w=cli.getw(),h=cli.geth())
+editor.pos(x=5,y=1)
+editor.size(w=cli.getw()-5,h=cli.geth()-1)
 editor.loadlines(lines)
 
 editor.focus()
