@@ -4,7 +4,7 @@ import os
 from .parsecmd import parse
 from .boot import boot
 from .run import run
-from . import Utils, CLI, Console, Process, RequiresProcessException
+from . import Utils, CLI, Console, Process, RequiresProcessException, __version__
 from ansicli import Color
 
 def _run(e):
@@ -55,6 +55,7 @@ if __name__ == '__main__':
     cli.set('home', home)
     cli.set('til', til)
     cli.set('cwd', cwd)
+    cli.set('version', __version__)
 
     cons = Console(cli, onsubmit=_run, prompt=f'~{cwd.replace('\\', '/')} $ ')
     cons.prompt.style.color = Color.BLUE
