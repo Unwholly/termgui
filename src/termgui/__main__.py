@@ -4,36 +4,82 @@ import os
 from .parsecmd import parse
 from .boot import boot
 from .run import run
+from . import Utils, CLI, Console
+from ansicli import Color
+
+def _run(e):
+    # inp = input(f'~{cwd.replace('\\', '/')} $ ')
+    parsed = parse(e.value)
+    cmd = parsed[0]
+    args = parsed[1]
+
+    cli = e.object.getparent().getparent()
+    
+    try:
+        run(cmd, args, cli)
+    except Exception as ex:
+        # raise e
+        cli.get('out').error(f'{ex}')
+    
+    home = cli.get('home')
+    cwd = cli.get('cwd')
+    til = cli.get('til')
+    
+    # prevent escape
+    if not Path.cwd().is_relative_to(home):
+        os.chdir(home)
+
+    # Strip outside
+    cwd = str(Path.cwd())[til:]
+    cli.set('cwd', cwd)
+
+    cli.get('out').setprompt(f'~{cwd.replace('\\', '/')} $ ')
 
 if __name__ == '__main__':
     boot()
-    home = Path.cwd()
+    home = str(Path.cwd())
     til = len(str(home))
-    cwd = str(Path.cwd())[til:]
+    cwd = home[til:]
 
-    env = {
-        'home': home,
-        'cwd': cwd
-    }
+    Utils.clrscreen()
+    cli = CLI()
+    cli.set('home', home)
+    cli.set('til', til)
+    cli.set('cwd', cwd)
 
-    while True:
-        inp = input(f'~{cwd.replace('\\', '/')} $ ')
-        parsed = parse(inp)
-        cmd = parsed[0]
-        args = parsed[1]
+    cons = Console(cli, onsubmit=_run, prompt=f'~{cwd.replace('\\', '/')} $ ')
+    cons.prompt.style.color = Color.BLUE
+    cli.set('out', cons)
+
+    cons.focus()
+
+    cli.draw()
+    cli.start()
+
+    # env = {
+    #     'home': home,
+    #     'cwd': cwd,
+    #     'cli': cli
+    # }
+
+    # while True:
+    #     inp = input(f'~{cwd.replace('\\', '/')} $ ')
+    #     parsed = parse(inp)
+    #     cmd = parsed[0]
+    #     args = parsed[1]
         
-        try:
-            run(cmd, args, env)
-        except Exception as e:
-            # raise e
-            print(f'ERROR: {e}')
+    #     try:
+    #         run(cmd, args, env)
+    #     except Exception as e:
+    #         # raise e
+    #         print(f'ERROR: {e}')
         
-        # if Path.cwd() != home: os.chdir(home)
+    #     # if Path.cwd() != home: os.chdir(home)
 
-        # prevent escape
-        if not Path.cwd().is_relative_to(home):
-            os.chdir(home)
+    #     # prevent escape
+    #     if not Path.cwd().is_relative_to(home):
+    #         os.chdir(home)
 
-        cwd = str(Path.cwd())[til:]
+    #     cwd = str(Path.cwd())[til:]
 
-        env['cwd'] = cwd
+    #     env['cwd'] = cwd

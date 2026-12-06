@@ -5,6 +5,7 @@ import shutil
 from .uistyle import UIStyle as CA
 from .cli import CLI
 import readchar as rc
+from .inputevent import InputEvent
 
 class Textarea(UIObject):
     def __init__(self,parent:UIObject|CLI, oninput=None):#,onsubmit=None):
@@ -48,7 +49,7 @@ class Textarea(UIObject):
         self.scroll = max(min(self.scroll,len(self.lines)-self.h), 0)
 
         self.draw(v)
-        if self.oninput is not None: self.oninput(v)
+        if self.oninput is not None: self.oninput(InputEvent(value=v, object=self))
     
     # def _onsubmit(self, v):
     #     if self.onsubmit is not None: self.onsubmit(v)
@@ -70,17 +71,17 @@ class Textarea(UIObject):
                         self.col = len(self.lines[self.ln])
                     else:
                         self.lines[self.ln] = self.lines[self.ln][:self.col-1] + self.lines[self.ln][self.col:]
-                        self.col = max(0, self.cl-1)
+                        self.col = max(0, self.col-1)
                 case rc.key.LEFT:
                     self.col = max(0, self.col-1)
                 case rc.key.RIGHT:
                     self.col = min(len(self.lines[self.ln]), self.col+1)
                 case rc.key.UP:
                     self.ln = max(0, self.ln-1)
-                    self.col = min(len(self.lines[self.ln]), self.col+1)
+                    self.col = min(len(self.lines[self.ln]), self.col)
                 case rc.key.DOWN:
                     self.ln = min(len(self.lines)-1, self.ln+1)
-                    self.col = min(len(self.lines[self.ln]), self.col+1)
+                    self.col = min(len(self.lines[self.ln]), self.col)
                 case _:
                     self._inschar(key)
                     self.col += 1
@@ -107,4 +108,4 @@ class Textarea(UIObject):
     def focus(self):
         super().focus()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x+len(self.value))}')
+        u.ssw(f'{u.goto(self.x+self.col,self.y+self.ln)}')

@@ -18,7 +18,7 @@ class String(UIObject):
     def _draw(self,flush:bool=True):
         super()._draw()
 
-        u.ssw(f'{Cursor.goto(self.y+1,self.x+1)}{self.style.color}{self.style.bgcolor}{self.value}{SGR.RESET}',flush=flush)
+        u.ssw(f'{u.goto(self.x,self.y)}{self.getansivalue()}',flush=flush)
     
     def draw(self,flush:bool=True):
         if not self.hidden:

@@ -1,5 +1,6 @@
 from .utils import Utils as u
-from ansicli import Color, BgColor
+from ansicli import Color, BgColor, Ansi, SGR
+from ansicli.ansi import AnsiStyle as AS
 
 class UIStyle:
     TOPLEFT = 0
@@ -7,12 +8,31 @@ class UIStyle:
     TOPRIGHT = 2
     BOTTOMRIGHT = 3
 
-    def __init__(self,dir=None,x=0,y=0,w=0,h=0,color=Color.DEFAULT,bgcolor=BgColor.DEFAULT) -> None:
+    def __init__(self,
+                dir=None,
+                x=0, y=0, 
+                w=0, h=0,
+                color=Color.DEFAULT,
+                bgcolor=BgColor.DEFAULT,
+                underline=False,
+                italic=False,
+                bold=False,
+                strikethrough=False,
+                invert=False,
+                dim=False
+        ) -> None:
+
         if dir is None: dir = UIStyle.TOPLEFT
         self.dir = dir
 
         self.color = color
         self.bgcolor = bgcolor
+        self.underline=underline
+        self.italic=italic
+        self.bold=bold
+        self.strikethrough=strikethrough
+        self.invert=invert
+        self.dim=dim
 
         self.relo = None
             
@@ -69,3 +89,7 @@ class UIStyle:
         elif self._ydir < 0:
             self.y = o.gety() + o.geth() - (self.h - 1) + self.yrel
         
+    def asansi(self):
+        s1 = f'{f'{AS.BOLD};' if self.bold else ''}{f'{AS.DIM};' if self.dim else ''}{f'{AS.ITALIC};' if self.italic else ''}{f'{AS.UNDER};' if self.underline else ''}{f'{AS.STRK};' if self.strikethrough else ''}{f'{AS.INV};' if self.invert else ''}'
+        if s1 != '': s1 = f'{Ansi.CSI}{s1[:len(s1)-1]}m'
+        return f'{s1}{self.color}{self.bgcolor}'

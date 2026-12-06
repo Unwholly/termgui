@@ -5,6 +5,7 @@ import shutil
 from .uistyle import UIStyle as CA
 from .cli import CLI
 import readchar as rc
+from .inputevent import InputEvent
 
 class Textbox(UIObject):
     def __init__(self,parent:UIObject|CLI, oninput=None,onsubmit=None):
@@ -27,10 +28,10 @@ class Textbox(UIObject):
 
     def _oninput(self, v):
         self.draw(v)
-        if self.oninput is not None: self.oninput(v)
+        if self.oninput is not None: self.oninput(InputEvent(value=v,object=self))
     
     def _onsubmit(self, v):
-        if self.onsubmit is not None: self.onsubmit(v)
+        if self.onsubmit is not None: self.onsubmit(InputEvent(value=v,object=self))
 
     def onpress(self, key):
         if self.isfocused():
@@ -65,4 +66,4 @@ class Textbox(UIObject):
     def focus(self):
         super().focus()
 
-        u.ssw(f'{Cursor.goto(self.y,self.x+len(self.value))}')
+        u.ssw(f'{u.goto(self.x+len(self.value),self.y)}')

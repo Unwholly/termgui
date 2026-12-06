@@ -6,6 +6,7 @@ from .uistyle import UIStyle as CA
 from .cli import CLI
 import readchar as rc
 from .string import String
+from .inputevent import InputEvent
 
 class Navopt(UIObject):
     def __init__(self,parent:UIObject|CLI, oninput=None,onsubmit=None,options=[]):
@@ -37,10 +38,10 @@ class Navopt(UIObject):
         self.scroll = max(min(self.scroll,len(self.children)-self.h), 0)
 
         self.draw(v)
-        if self.oninput is not None: self.oninput(v)
+        if self.oninput is not None: self.oninput(InputEvent(value=v,object=self))
     
     def _onsubmit(self, v):
-        if self.onsubmit is not None: self.onsubmit(v)
+        if self.onsubmit is not None: self.onsubmit(InputEvent(value=v,object=self))
 
     def onpress(self, key):
         if CLI.getcli().isfocused(self):

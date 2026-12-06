@@ -1,5 +1,6 @@
 from .cli import CLI
 from .textbox import Textbox
+from .textarea import Textarea
 from .string import String
 from .log import Log
 from .frame import Frame
@@ -7,3 +8,6 @@ from .uistyle import UIStyle
 from .navopt import Navopt
 from .dropdown import Dropdown
 from .utils import Utils
+from .console import Console
+from .inputevent import InputEvent
+from .linenumbers import LineNumbers

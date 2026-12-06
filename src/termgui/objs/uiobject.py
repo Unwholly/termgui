@@ -2,7 +2,7 @@ import shutil
 from .uistyle import UIStyle
 from .cli import CLI
 from .utils import Utils as u
-from ansicli import Ansi, Cursor
+from ansicli import Ansi, Cursor, SGR
 
 class UIObject:
     def __init__(self,parent = None,style:UIStyle=None):
@@ -15,6 +15,7 @@ class UIObject:
             self.setstyle(style)
         
         self.value = None
+        self.vars = {}
 
         self.hidden = False
         
@@ -27,7 +28,10 @@ class UIObject:
 
         self.listeners = {}
         # self.listen()
-    
+
+    def set(self, var:str, val): self.vars[var] = val
+    def get(self, var:str): return self.vars.get(var)
+
     def size(self, **kw):
         self.style.size(**kw)
 
@@ -68,6 +72,7 @@ class UIObject:
     def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
     def getchildren(self): return [self.childmap[cid] for cid in self.children]
+    def getparent(self): return self.parent
 
     def addchild(self, c)->int:
         self.idcounter += 1
@@ -109,7 +114,8 @@ class UIObject:
         for e, l in self.listeners.items():
             CLI.getcli().unlisten(e, l)
 
-    def getvalue(self): return self.value 
+    def getvalue(self): return self.value
+    def getansivalue(self): return f'{self.style.asansi()}{self.getvalue()}{SGR.RESET}'
 
     def getx(self)->int: return self.x
     def gety(self)->int: return self.y

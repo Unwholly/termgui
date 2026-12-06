@@ -1,5 +1,6 @@
 import sys
 import ansicli
+import shutil
 
 class Utils:
     @staticmethod
@@ -19,3 +20,14 @@ class Utils:
             return d[idx]
         except:
             return default
+    
+    @staticmethod
+    def width()->int: return shutil.get_terminal_size().columns
+    @staticmethod
+    def height()->int: return shutil.get_terminal_size().lines
+    @staticmethod
+    def getw()->int: return shutil.get_terminal_size().columns
+    @staticmethod
+    def geth()->int: return shutil.get_terminal_size().lines
+    @staticmethod
+    def gethsemane()->int: return shutil.get_terminal_size().lines
