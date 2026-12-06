@@ -9,3 +9,6 @@ out/
 .cache/
 __pycache__/
 *.py[cod]
+
+mc/
+build.bat

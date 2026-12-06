@@ -1,0 +1,19 @@
+@docs
+; @DESCRIPTION
+; List files and folders in directory
+; @USAGE
+; $ ls                      List items in current directory
+; $ ls path/to/dir          List items in specified directory
+; $ ls *.ext                List all files with specified extension
+; $ ls path/to/dir/*.ext    List all files in specified directory with specified extension
+; @INFO
+; last updated 2026-05-12 by Unwholly
+
+@lang-version
+1
+
+@args
+[dir] ; The directory to list files from (optional). Defaults to the current working directory
+
+@main
+for 

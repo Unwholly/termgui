@@ -75,6 +75,11 @@ class LineChar(Enum):
     LINE_CORNER_BOTTOMRIGHT_DOUBLE = '\u255d'
     LINE_CORNER_BOTTOMRIGHT_ROUND = '\u2570'
 
+    # LINE_CORNER = {
+    #     'light': [LINE_CORNER_TOPLEFT, LINE_CORNER_TOPRIGHT, LINE_CORNER_BOTTOMRIGHT, LINE_CORNER_BOTTOMLEFT],
+    #     'bold': {'top'}
+    # }
+
     # Tees
     LINE_TEE_LEFT = '\u251c'
     LINE_TEE_LEFT_BOLD_MIDDLE = '\u251d'
@@ -125,25 +130,51 @@ class LineChar(Enum):
     LINE_TEE_BOTTOM_DOUBLE = '\u2569'
 
     # Crosses
-    LINE_CROSS = '\U253c'
-    LINE_CROSS_BOLD_LEFT = '\U253d'
-    LINE_CROSS_BOLD_RIGHT = '\U253e'
-    LINE_CROSS_BOLD_HORIZONTAL = '\U253f'
-    LINE_CROSS_BOLD_TOP = '\U2540'
-    LINE_CROSS_BOLD_BOTTOM = '\U2541'
-    LINE_CROSS_BOLD_VERTICAL = '\U2542'
-    LINE_CROSS_BOLD_TOPLEFT = '\U2543'
-    LINE_CROSS_BOLD_TOPRIGHT = '\U2544'
-    LINE_CROSS_BOLD_BOTTOMLEFT = '\U2545'
-    LINE_CROSS_BOLD_BOTTOMRIGHT = '\U2546'
-    LINE_CROSS_BOLD_TOPFULL = '\U2547'
-    LINE_CROSS_BOLD_BOTTOMFULL = '\U2548'
-    LINE_CROSS_BOLD_LEFTFULL = '\U2549'
-    LINE_CROSS_BOLD_RIGHTFULL = '\U254a'
-    LINE_CROSS_BOLD = '\U254b'
+    LINE_CROSS = '\u253c'
+    LINE_CROSS_BOLD_LEFT = '\u253d'
+    LINE_CROSS_BOLD_RIGHT = '\u253e'
+    LINE_CROSS_BOLD_HORIZONTAL = '\u253f'
+    LINE_CROSS_BOLD_TOP = '\u2540'
+    LINE_CROSS_BOLD_BOTTOM = '\u2541'
+    LINE_CROSS_BOLD_VERTICAL = '\u2542'
+    LINE_CROSS_BOLD_TOPLEFT = '\u2543'
+    LINE_CROSS_BOLD_TOPRIGHT = '\u2544'
+    LINE_CROSS_BOLD_BOTTOMLEFT = '\u2545'
+    LINE_CROSS_BOLD_BOTTOMRIGHT = '\u2546'
+    LINE_CROSS_BOLD_TOPFULL = '\u2547'
+    LINE_CROSS_BOLD_BOTTOMFULL = '\u2548'
+    LINE_CROSS_BOLD_LEFTFULL = '\u2549'
+    LINE_CROSS_BOLD_RIGHTFULL = '\u254a'
+    LINE_CROSS_BOLD = '\u254b'
     LINE_CROSS_DOUBLE_HORIZONTAL = '\u256a'
     LINE_CROSS_DOUBLE_VERTICAL = '\u256b'
     LINE_CROSS_DOUBLE = '\u256c'
+
+### Rotate and stuff
+
+# class LineCornerBold:
+#     def __init__(self):
+#         self.top = 
+#         self.bottom = 
+    
+#     def __str__(self):
+#         return self.bold
+
+# class LineCorner:
+#     LINE_CORNER = '\u2510'
+
+#     LINE_CORNER_BOLD_TOP = '\u2511'
+#     LINE_CORNER_BOLD_BOTTOM = '\u2512'
+#     LINE_CORNER_BOLD = '\u2513'
+    
+#     LINE_CORNER_DOUBLE_TOP = '\u2555'
+#     LINE_CORNER_DOUBLE_BOTTOM = '\u2556'
+#     LINE_CORNER_DOUBLE = '\u2557'
+
+#     LINE_CORNER_ROUND = '\u256e'
+
+#     def __init__(self):
+#         self.bold = LineCornerBold() 
 
 # s = ''
 # for i in range(8):
@@ -152,3 +183,5 @@ class LineChar(Enum):
 #     s += '\n\n'
 
 # print(s)
+
+# print(LineChar.LINE_CORNER.value)
