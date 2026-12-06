@@ -32,6 +32,12 @@ class Console(UIObject):
     def _oninput(self,e):
         if self.oninput is not None: self.oninput(e)
     
+    def remove(self):
+        super().remove()
+        self.input = None
+        self.prompt = None
+        self.log = None
+
     def focus(self):
         self.input.focus()
     

@@ -16,15 +16,19 @@ class Textarea(UIObject):
 
         self.fillchar = ' '
         
-        CLI.getcli().listento(CLI.EVENT_KEYPRESS, self.onpress)
+        self.addlistener(CLI.EVENT_KEYPRESS, self.onpress)
 
         self.oninput = oninput
         # self.onsubmit = onsubmit
+
+        self.ALLOW_UNPRINTABLE = False
 
         self.ln = 0
         self.col = 0
         self.i = 0
         self.scroll = 0
+
+        self.binds = {}
     
     def loadlines(self, lines:list):
         self.lines = lines
@@ -53,6 +57,13 @@ class Textarea(UIObject):
     
     # def _onsubmit(self, v):
     #     if self.onsubmit is not None: self.onsubmit(v)
+
+    def bind(self, key, f): self.binds[key] = f
+    def unbind(self, key): del self.binds[key]
+
+    def remove(self):
+        self.binds = {}
+        super().remove()
 
     def onpress(self, key):
         if self.isfocused():
@@ -83,8 +94,11 @@ class Textarea(UIObject):
                     self.ln = min(len(self.lines)-1, self.ln+1)
                     self.col = min(len(self.lines[self.ln]), self.col)
                 case _:
-                    self._inschar(key)
-                    self.col += 1
+                    if key.isprintable() and not self.ALLOW_UNPRINTABLE:
+                        self._inschar(key)
+                        self.col += 1
+            
+            if key in self.binds: self.binds[key]()
             
             self._oninput('\n'.join(self.lines))
 

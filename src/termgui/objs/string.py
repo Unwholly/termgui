@@ -6,6 +6,8 @@ from .cli import CLI
 
 class String(UIObject):
     def __init__(self,parent:UIObject|CLI, value:str|int="",style=None):
+        if style is not None: style.w = len(value)
+        else: style = CA(w=len(value))
         super().__init__(
             parent,
             style = style

@@ -11,3 +11,6 @@ from .utils import Utils
 from .console import Console
 from .inputevent import InputEvent
 from .linenumbers import LineNumbers
+from .objectcollection import ObjectCollection
+from .objectgrid import ObjectGrid
+from .process import Process

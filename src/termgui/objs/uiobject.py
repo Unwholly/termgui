@@ -73,6 +73,9 @@ class UIObject:
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
     def getchildren(self): return [self.childmap[cid] for cid in self.children]
     def getparent(self): return self.parent
+    def getroot(self):
+        if self.parent is not None: return self.parent.getroot()
+        else: return self
 
     def addchild(self, c)->int:
         self.idcounter += 1
@@ -82,9 +85,12 @@ class UIObject:
         return self.idcounter
     def removechild(self, cid:str|int):
         self.children.pop(self.children.index(str(cid)))
+        self.childmap[cid] = None
         del self.childmap[str(cid)]
-        # self.childmap[cid] = None
     def remove(self):
+        self.unlisten()
+        self.unfocus()
+        self.removeallchildren()
         self.parent.removechild(self.cid)
     def removeallchildren(self):
         for c in self.getchildren():

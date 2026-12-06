@@ -4,7 +4,7 @@ import os
 from .parsecmd import parse
 from .boot import boot
 from .run import run
-from . import Utils, CLI, Console
+from . import Utils, CLI, Console, Process, RequiresProcessException
 from ansicli import Color
 
 def _run(e):
@@ -13,17 +13,26 @@ def _run(e):
     cmd = parsed[0]
     args = parsed[1]
 
-    cli = e.object.getparent().getparent()
+    cli = e.object.getroot()
     
     try:
         run(cmd, args, cli)
+        _done()
+    except RequiresProcessException:
+        cli.get('out').hide()
+        run(cmd, args, Process(onexit=_done))
     except Exception as ex:
         # raise e
         cli.get('out').error(f'{ex}')
-    
+
+def _done():
+    cli = CLI.getcli()
     home = cli.get('home')
     cwd = cli.get('cwd')
     til = cli.get('til')
+
+    cli.get('out').show()
+    cli.get('out').focus()
     
     # prevent escape
     if not Path.cwd().is_relative_to(home):

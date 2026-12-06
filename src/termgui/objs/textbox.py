@@ -15,10 +15,12 @@ class Textbox(UIObject):
 
         self.fillchar = ' '
         
-        CLI.getcli().listento(CLI.EVENT_KEYPRESS, self.onpress)
+        self.addlistener(CLI.EVENT_KEYPRESS, self.onpress)
 
         self.oninput = oninput
         self.onsubmit = onsubmit
+
+        self.ALLOW_UNPRINTABLE = False
 
         self.i = 0
 
@@ -32,7 +34,7 @@ class Textbox(UIObject):
     
     def _onsubmit(self, v):
         if self.onsubmit is not None: self.onsubmit(InputEvent(value=v,object=self))
-
+    
     def onpress(self, key):
         if self.isfocused():
             match key:
@@ -50,8 +52,9 @@ class Textbox(UIObject):
                 case rc.key.RIGHT:
                     self.i = min(len(self.value), self.i+1)
                 case _:
-                    self._inschar(key)
-                    self.i += 1
+                    if key.isprintable() and not self.ALLOW_UNPRINTABLE:
+                        self._inschar(key)
+                        self.i += 1
             
             self._oninput(self.value)
 

@@ -5,6 +5,7 @@ from pyee.base import EventEmitter
 
 class CLI:
     instance = None
+    processes = []
 
     EVENT_KEYPRESS = 'keypress'
     EVENT_AFTERKEYPRESS = 'afterkeypress'
@@ -38,6 +39,7 @@ class CLI:
     def setcli(cls, inst) -> None:
         if cls.getcli() is None:
             cls.instance = inst
+    
     def isfocused(self, obj): return obj is self.focused
     def focus(self, obj):
         if self.focused is not None and self.focused is not obj: self.focused.unfocus()
@@ -54,6 +56,7 @@ class CLI:
     def getchildbyid(self, cid:str|int): return self.childmap[str(cid)]
     def getchildbyindex(self, i:int): return self.childmap[self.children[i]]
     def getchildren(self): return [self.childmap[cid] for cid in self.children]
+    def getroot(self): return self
 
     def addchild(self, c)->int:
         self.idcounter += 1

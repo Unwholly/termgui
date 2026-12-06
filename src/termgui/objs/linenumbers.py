@@ -20,6 +20,10 @@ class LineNumbers(UIObject):
         if attach is None: self.attached = None
         else: self.attachto(attach)
     
+    def remove(self):
+        self.attached = None
+        super().remove()
+    
     def setline(self, n:int): self.line = n
     def setlines(self, n:int): self.lines = n
     def attachto(self, o:UIObject):
@@ -45,7 +49,8 @@ class LineNumbers(UIObject):
         self.draw()
         self.attached.focus()
     
-    def _follow(self, e): self.follow()
+    def _follow(self, e):
+        if self.attached is not None: self.follow()
 
     def _draw(self,flush:bool=True):
         for i in range(self.scroll, self.scroll+min(self.lines,self.h)):

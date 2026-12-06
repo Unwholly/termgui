@@ -1,10 +1,15 @@
-from termgui.objs import Utils, CLI, Textarea, String, UIStyle, LineNumbers
+from termgui.objs import Utils, CLI, Textarea, String, UIStyle, LineNumbers, ObjectCollection, ObjectGrid
+from termgui import ProgramClosedException
 from datetime import date, datetime
 from ansicli import Color, BgColor
 from pathlib import Path
+import readchar as rc
 import os
+from termgui.runutils import RequiresProcess
 
 def main(args:list[str], cli):
+    RequiresProcess(cli)
+
     file = Path.cwd()
     arg = ''
     if len(args) > 0:
@@ -14,8 +19,11 @@ def main(args:list[str], cli):
                 file = file/arg
 
     if file.is_file():
-        Utils.clrscreen()
-        cli.get('out').hide()
+        Utils.clrscreen()      
+
+        # for easy deletion and grouping
+        edit = ObjectCollection(cli)
+        edit.size(w=cli.getw(), h=cli.geth())
 
         path = str(file)
         lines = []
@@ -24,30 +32,64 @@ def main(args:list[str], cli):
             data = f.read()
             lines = data.splitlines()
             f.close()
-            # 1/0
         
         if len(lines) == 0: lines = ['']
 
-        header = String(cli, value=Path(path).name)
+        header = String(edit, value=Path(path).name)
         header.pos(x=5,y=0)
         header.style.underline = True
         header.style.dim = True
 
-        editor = Textarea(cli)
-        linenums = LineNumbers(cli, attach=editor)
+        editor = Textarea(edit)
+        linenums = LineNumbers(edit, attach=editor)
+
         editor.oninput = linenums._follow
-        # editor = Textarea(cli)
         editor.pos(x=5,y=1)
-        editor.size(w=cli.getw()-5,h=cli.geth()-1)
+        editor.size(w=cli.getw()-5,h=cli.geth()-2)
         editor.loadlines(lines)
 
         linenums.pos(y=1)
-        linenums.size(w=5,h=cli.geth()-1)
+        linenums.size(w=5,h=cli.geth()-2)
         linenums.style.dim = True
+        
+        cmds = {
+            '^X': 'Exit',
+            '^S': 'Save',
+        }
+
+        grid = ObjectGrid(edit)
+        grid.pos(x=5, y=0, dir=UIStyle.BOTTOMLEFT)
+        grid.size(w=cli.getw()-grid.getx(), h=1)
+        grid.style.gap = 1
+
+        for cmd, hint in cmds.items():
+            String(grid, value=cmd, style=UIStyle(invert=True))
+            String(grid, value=hint)
+        
+        def exit():
+            # breakpoint()
+            nonlocal edit
+            nonlocal editor
+            
+            editor.unlisten()
+            # edit.hide()
+            edit.remove()
+            editor.hide()
+
+            Utils.clrscreen()
+            # cli.draw()
+            cli.exit()
+            # breakpoint()
+        
+        def save():
+            pass
+
+        editor.bind(rc.key.CTRL_X, exit)
+        editor.bind(rc.key.CTRL_S, save)
 
         editor.focus()
 
         cli.draw()
-        # cli.start()
+        
     else:
         cli.get('out').error(f'\'{arg}\' is not a file!')
