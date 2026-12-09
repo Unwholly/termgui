@@ -120,11 +120,12 @@ def main(args:list[str], cli):
                 cli.exit()
             
             inp.bind(rc.key.CTRL_X, exit)
+            
+            def reciever(sourceaddr: int, content: str):
+                log.log(content)
 
             conn.startpolling(500, reciever)
 
-            def reciever(sourceaddr: int, content: str):
-                log.log(content)
 
             # First, initiate the connection via a handshake
             
