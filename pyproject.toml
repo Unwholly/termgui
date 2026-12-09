@@ -9,6 +9,9 @@ dependencies = [
   "ansicli>=0.0.1.3",
   "readchar",
   "pyee",
+  "requests",
+  "pillow",
+  "scratchattach",
 ]
 authors = [
   { name="Unwholly", email="" },

@@ -1,0 +1,11 @@
+use separators for files and stuff?
+
+source and data id!!!
+
+TCP-esque: direct device-device connections
+UDP-esque: just put it out there for any device to recieve
+
+
+
+some applications start up and run in the backrgound, listening to ports.
+or maybe they all do? no. idk?
