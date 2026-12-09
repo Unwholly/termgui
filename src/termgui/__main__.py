@@ -3,9 +3,11 @@ import os
 
 from .parsecmd import parse
 from .boot import boot
-from .run import run
-from . import Utils, CLI, Console, Process, RequiresProcessException, __version__
+from .run import run, ProgramNotFoundError
+from . import Utils, CLI, Console, Process, __version__
+from .exceptions import *
 from ansicli import Color
+from .programs._utils.tabfn import tabfn
 
 def _run(e):
     # inp = input(f'~{cwd.replace('\\', '/')} $ ')
@@ -16,14 +18,26 @@ def _run(e):
     cli = e.object.getroot()
     
     try:
+        cli.done = None
         run(cmd, args, cli)
         _done()
+    except RequiresWaitException:
+        cli.done = _done
+        run(cmd, args, cli)
     except RequiresProcessException:
-        cli.get('out').hide()
-        run(cmd, args, Process(onexit=_done))
-    except Exception as ex:
-        # raise e
+        P = Process(onexit=_done)
+        P.set('home', cli.get('home'))
+        P.set('cwd', cli.get('cwd'))
+        run(cmd, args, P)
+    except RequiresNetException:
+        log.log(f'{Color.RED}Please create an account with `net signup`, or login with `net login`.{Color.DEFAULT}')
+    except InvalidNetCredentialsException:
+        log.log(f'{Color.RED}Invalid net login credentials.{Color.DEFAULT}')
+    except ProgramNotFoundError as ex:
         cli.get('out').error(f'{ex}')
+    # except Exception as ex:
+    #     # raise e
+    #     cli.get('out').error(f'{ex}')
 
 def _done():
     cli = CLI.getcli()
@@ -57,7 +71,7 @@ if __name__ == '__main__':
     cli.set('cwd', cwd)
     cli.set('version', __version__)
 
-    cons = Console(cli, onsubmit=_run, prompt=f'~{cwd.replace('\\', '/')} $ ')
+    cons = Console(cli, onsubmit=_run, prompt=f'~{cwd.replace('\\', '/')} $ ', tabcomplete=tabfn)
     cons.prompt.style.color = Color.BLUE
     cli.set('out', cons)
 

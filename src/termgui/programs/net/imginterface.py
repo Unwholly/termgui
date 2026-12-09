@@ -2,7 +2,7 @@ import scratchattach as sa
 from PIL import Image
 import requests
 from io import BytesIO
-from ende import Ende
+from .ende import Ende
 import warnings
 
 class ImgInterface:

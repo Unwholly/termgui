@@ -23,7 +23,7 @@ class BaseEnde:
         if b is not None: self.setbitoffset(b)
     def getbitoffset(self)->int: return self.bit
     def setbitoffset(self, b:int|None):
-        if b is not None: self.bit = bit
+        if b is not None: self.bit = b
         if self.bit > 7: self.setoffset(self.i+1,self.bit-8)
 
     def getimg(self): return self.im
@@ -58,7 +58,7 @@ class BaseEnde:
     
     def getbyte(self, offset:int|None=None)->int: return self.getbytes(1, offset)[0]
     def setbyte(self, v:int, offset:int|None=None):
-        if 0 <= int < 256: self.setbytes([v], offset)
+        if 0 <= v < 256: self.setbytes([v], offset)
         else: raise Exception(f'{v} is not a valid byte between the 0 and 255 (inclusive)!')
     
     def getbitflag(self, bit:int|None=None, offset:int|None=None)->bool:
@@ -70,7 +70,7 @@ class BaseEnde:
         self.setoffset(self.i-1)
         return bisexuality != 0
     def getbit(self, bit:int|None=None, offset:int|None=None)->Literal[1,0]:
-        return int(self.getbitflag(bit,offset))
+        return int(self.getbitflag(bit,offset)) # type: ignore
     def setbit(self, v:bool|int, bit:int|None=None, offset:int|None=None):
         if bit is None: bit = self.bit
         b = self.getbyte(offset)
@@ -125,6 +125,14 @@ class BaseEnde:
         return txt
     def setstr(self, data:str, offset:int|None=None):
         self.setbytes(bytearray(data.encode()), offset)
+    
+    def getlenstr(self, offset:int|None=None)->str:
+        size = self.getnum(2, offset)
+        return self.getstr(size, offset)
+    def setlenstr(self, data:str, offset:int|None=None):
+        data = bytearray(data.encode())
+        self.setnum(len(data), size=2)
+        self.setbytes(data, offset)
 
     def gettimestamp(self, offset:int|None=None, size=8, byteorder:Literal['big', 'little']='big')->int:
         return self.getnum(size=size, offset=offset, byteorder=byteorder)

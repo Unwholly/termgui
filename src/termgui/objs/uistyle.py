@@ -12,6 +12,7 @@ class UIStyle:
                 dir=None,
                 x=0, y=0, 
                 w=0, h=0,
+                gap=0,
                 color=Color.DEFAULT,
                 bgcolor=BgColor.DEFAULT,
                 underline=False,
@@ -40,6 +41,7 @@ class UIStyle:
         self.y = y
         self.w = w
         self.h = h
+        self.gap = gap
 
         self.pos()
 

@@ -34,7 +34,7 @@ class CLI:
         self.setcli(self)
     
     @classmethod
-    def getcli(cls): return cls.instance
+    def getcli(cls): return cls.instance # type: ignore
     @classmethod
     def setcli(cls, inst) -> None:
         if cls.getcli() is None:

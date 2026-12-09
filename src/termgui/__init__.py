@@ -1,6 +1,10 @@
 from .objs import *
 from importlib.metadata import version, PackageNotFoundError
 from .exceptions import *
+import warnings
+import scratchattach as sa
+
+warnings.filterwarnings('ignore', category=sa.LoginDataWarning)
 
 try:
     __version__ = version("termgui")

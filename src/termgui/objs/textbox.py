@@ -22,15 +22,24 @@ class Textbox(UIObject):
 
         self.ALLOW_UNPRINTABLE = False
 
+        self.binds = {}
+
         self.i = 0
 
     def cpos(self)->int: return self.i
 
+    def bind(self, key, f): self.binds[key] = f
+    def unbind(self, key): del self.binds[key]
+
+    def remove(self):
+        self.binds = {}
+        super().remove()
+
     def _inschar(self,ch:str): self.value = self.value[:self.i] + ch + self.value[self.i:]
 
-    def _oninput(self, v):
+    def _oninput(self, v, k):
         self.draw(v)
-        if self.oninput is not None: self.oninput(InputEvent(value=v,object=self))
+        if self.oninput is not None: self.oninput(InputEvent(value=v,object=self,key=k))
     
     def _onsubmit(self, v):
         if self.onsubmit is not None: self.onsubmit(InputEvent(value=v,object=self))
@@ -55,8 +64,10 @@ class Textbox(UIObject):
                     if key.isprintable() and not self.ALLOW_UNPRINTABLE:
                         self._inschar(key)
                         self.i += 1
+
+            if key in self.binds: self.binds[key]()
             
-            self._oninput(self.value)
+            self._oninput(self.value, key)
 
     def _draw(self,v=None,flush:bool=True):
         if v is not None: self.value = v

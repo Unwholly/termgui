@@ -1,4 +1,5 @@
 from .objectcollection import ObjectCollection
+from .uiobject import UIObject
 from .cli import CLI
 from ansicli import Color, BgColor, Cursor, Erase, SGR, Ansi
 from .utils import Utils as u
