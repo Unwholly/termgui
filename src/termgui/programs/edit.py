@@ -35,7 +35,7 @@ def main(args:list[str], cli):
         
         if len(lines) == 0: lines = ['']
 
-        header = String(edit, value=Path(path).name)
+        header = String(edit, value=Path(path).name+' ')
         header.pos(x=5,y=0)
         header.style.underline = True
         header.style.dim = True
@@ -43,7 +43,13 @@ def main(args:list[str], cli):
         editor = Textarea(edit)
         linenums = LineNumbers(edit, attach=editor)
 
-        editor.oninput = linenums._follow
+        def oninp(e):
+            header.value = Path(path).name + '*'
+            header.draw()
+            header.style.italic = True
+            linenums._follow(e)
+
+        editor.oninput = oninp
         editor.pos(x=5,y=1)
         editor.size(w=cli.getw()-5,h=cli.geth()-2)
         editor.loadlines(lines)
@@ -70,6 +76,8 @@ def main(args:list[str], cli):
             # breakpoint()
             nonlocal edit
             nonlocal editor
+
+            header.hide()
             
             editor.unlisten()
             # edit.hide()
@@ -82,7 +90,13 @@ def main(args:list[str], cli):
             # breakpoint()
         
         def save():
-            pass
+            header.value = Path(path).name + ' '
+            header.style.italic = False
+            header.draw()
+            lines = editor.lines
+            with open(Path(path), 'w') as f:
+                f.write('\n'.join(lines))
+                f.close()
 
         editor.bind(rc.key.CTRL_X, exit)
         editor.bind(rc.key.CTRL_S, save)
