@@ -61,11 +61,11 @@ class NetConn:
                     lastupdate = time.time()
                     if seq > self.acknum:
                         self.acknum = seq
-                        try:
-                            content = e.getlenstr()
-                            reciever(content)
-                        except IndexError:
-                            pass
+                        content = e.getlenstr()
+                        reciever(self.target, content)
+                        # try:
+                        # except IndexError:
+                        #     pass
 
         thread = Thread(target=poller)
         thread.start()
