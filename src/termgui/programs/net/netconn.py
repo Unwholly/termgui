@@ -4,7 +4,8 @@ import requests
 from PIL import Image
 from pathlib import Path
 from io import BytesIO
-from threading import Thread, Event
+from threading import Thread
+import time
 
 class NetConn:
     def __init__(self, addr:int|str, target:int|str, session:Session):
@@ -49,17 +50,23 @@ class NetConn:
     def startpolling(self, intervalms: int, reciever):
         self.acknum = 0
         def poller():
-            while not event.wait(intervalms/1000):
-                e = BaseEnde(self.getimg(self.target))
-                e.setoffset(0)
-                seq = e.getnum(size=4)
-                # if seq == self.acknum:
-                if seq > self.acknum:
-                    self.acknum = seq
-                    content = e.getlenstr()
-                    reciever(content)
-        
-        event = Event()
+            # while not event.wait(intervalms/1000):
+            lastupdate = time.time()
+            while True:
+                if  time.time() - lastupdate > intervalms/1000:
+                    e = BaseEnde(self.getimg(self.target))
+                    e.setoffset(0)
+                    seq = e.getnum(size=4)
+                    # if seq == self.acknum:
+                    lastupdate = time.time()
+                    if seq > self.acknum:
+                        self.acknum = seq
+                        try:
+                            content = e.getlenstr()
+                            reciever(content)
+                        except IndexError:
+                            pass
+
         thread = Thread(target=poller)
         thread.start()
 
@@ -67,18 +74,19 @@ class NetConn:
         self.ende.setoffset(0)
         self.ende.setnum(self.seqnum, size=4)
         self.ende.setlenstr(data)
+        # breakpoint()
         self.sendimg()
         self.seqnum += 1
     
     def getimg(self, addr:int|str)->Image.Image:
         imgurl = f'https://uploads.scratch.mit.edu/get_image/project/{addr}_480x360.png'
-        return Image.open(BytesIO(self.imgsession.get(imgurl).content))
+        return Image.open(BytesIO(self.imgsession.get(imgurl).content)).convert('RGB')
     
     def sendimg(self):
-        self.ende.getimg().save(f'{self.addr}.png')
+        self.ende.im.save(f'{self.addr}.png')
         try:
             self.source.set_thumbnail(file=f'{self.addr}.png')
-            Path(f'{self.addr}.png').unlink(missing_ok=True)
+            # Path(f'{self.addr}.png').unlink(missing_ok=True)
         except requests.exceptions.JSONDecodeError:
-            # log to errors
+            raise
             pass

@@ -8,8 +8,10 @@ from typing import Literal
 class BaseEnde:
     def __init__(self, im:Image.Image|str) -> None:
         if isinstance(im, str):
+            # im = Image.open(im).convert('RGB')
             im = Image.open(im)
         
+        # self.im = im.convert('RGB')
         self.im = im
         self.w, self.h = im.size
         self.map = im.load()
