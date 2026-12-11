@@ -42,6 +42,7 @@ class Textbox(UIObject):
         if self.oninput is not None: self.oninput(InputEvent(value=v,object=self,key=k))
     
     def _onsubmit(self, v):
+        self.draw()
         if self.onsubmit is not None: self.onsubmit(InputEvent(value=v,object=self))
     
     def onpress(self, key):
@@ -50,8 +51,8 @@ class Textbox(UIObject):
                 case rc.key.ENTER:
                     v=self.value
                     self.value = ''
-                    self._onsubmit(v)
                     self.i = 0
+                    self._onsubmit(v)
                 case rc.key.BACKSPACE:
                     if len(self.value) > 0:
                         self.value = self.value[:self.i-1] + self.value[self.i:]
@@ -68,6 +69,11 @@ class Textbox(UIObject):
             if key in self.binds: self.binds[key]()
             
             self._oninput(self.value, key)
+    
+    def remove(self):
+        self.erase()
+        self.value = ''
+        super().remove()
 
     def _draw(self,v=None,flush:bool=True):
         if v is not None: self.value = v

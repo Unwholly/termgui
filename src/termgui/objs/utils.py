@@ -3,6 +3,7 @@ import ansicli
 import shutil
 
 class Utils:
+    lastpos = (0,0)
     @staticmethod
     def ssw(v='',flush:bool=True):
         sys.stdout.write(v)
@@ -12,7 +13,9 @@ class Utils:
     def clrscreen(): Utils.ssw(ansicli.Erase.ERSCREEN)
 
     @staticmethod
-    def goto(x:int,y:int): return ansicli.Cursor.goto(y+1,x+1)
+    def goto(x:int,y:int):
+        lastpos = (x,y)
+        return ansicli.Cursor.goto(y+1,x+1)
 
     @staticmethod
     def valordef(d:dict|list,idx,default):

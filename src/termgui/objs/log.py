@@ -27,9 +27,13 @@ class Log(UIObject):
 
         if v is not None: self.value = v
 
+        # l = u.lastpos
+
         for i in range(min(len(self.value),self.h)):
             k = self.value[(len(self.value) - 1)-i]
-            u.ssw(f'{Cursor.goto((self.y+self.h)-i,self.x)}{k}{' '*(self.w-len(k))}{SGR.RESET}',flush=False)
+            u.ssw(f'{u.goto(self.x, (self.y+self.h)-(i+1))}{k}{' '*(self.w-len(k))}{SGR.RESET}',flush=False)
+        
+        # u.ssw(u.goto(*l),flush=False)
         
         u.ssw(flush=flush)
     

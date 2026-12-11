@@ -25,6 +25,7 @@ def _run(e):
         cli.done = _done
         run(cmd, args, cli)
     except RequiresProcessException:
+        # Env.terminal.hide()
         P = Process(onexit=_done)
         # P.set('home', Env.home)
         # P.set('cwd', Env.cwd)
@@ -60,6 +61,8 @@ def _done():
     Env.cwd = cwd
 
     out.setprompt(f'~{cwd.replace('\\', '/')} $ ')
+
+    # out.focus()
 
 if __name__ == '__main__':
     boot()

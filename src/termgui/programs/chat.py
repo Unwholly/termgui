@@ -72,6 +72,7 @@ def main(args):
                     log.log(f'{Color.BLUE}{conn.ende.im.size}{Color.DEFAULT}')
                 case _:
                     log.log(f'{Color.MAGENTA}{e.value}{Color.DEFAULT}')
+                    inp.draw()
                     conn.sendplain(str(e.value))
 
         def reciever(sourceaddr: int, content: str):
@@ -129,5 +130,7 @@ def main(args):
         # First, initiate the connection via a handshake
         
         # Then, continue listening and send when needed
+
+        # Utils.ssw(Utils.goto(9,9))
     else:
         cli.exit()

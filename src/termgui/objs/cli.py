@@ -53,6 +53,7 @@ class CLI:
         self.ee.on(event, handler)
     def unlisten(self, event:str, handler):
         self.ee.remove_listener(event, handler)
+    def removealllisteners(self): self.ee.remove_all_listeners()
     
     def set(self, var:str, val): self.vars[var] = val
     def get(self, var:str): return self.vars.get(var)
@@ -110,4 +111,5 @@ class CLI:
     def stop(self):
         if self.isrunning:
             self.stopflag = True
+            self.removealllisteners()
             # raise CLIStopException
