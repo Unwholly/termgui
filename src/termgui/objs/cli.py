@@ -3,6 +3,8 @@ import readchar as rc
 from threading import Thread
 from pyee.base import EventEmitter
 
+class CLIStopException(Exception): pass
+
 class CLI:
     instance = None
     processes = []
@@ -31,14 +33,16 @@ class CLI:
         self.focused = None
         self.ee = EventEmitter()
 
-        self.setcli(self)
+        CLI.setcli(self)
     
     @classmethod
     def getcli(cls): return cls.instance # type: ignore
     @classmethod
     def setcli(cls, inst) -> None:
-        if cls.getcli() is None:
-            cls.instance = inst
+        cls.instance = inst
+        # if cls.getcli() is None:
+    
+    def isinstance(self): return self.instance is self
     
     def isfocused(self, obj): return obj is self.focused
     def focus(self, obj):
@@ -87,11 +91,12 @@ class CLI:
     def _thread_loop(self):
         try:
             while not self.stopflag:
-                key = rc.readkey()
+                if self.isinstance():
+                    key = rc.readkey()
 
-                self.ee.emit('keypress', key)
-                self.ee.emit('afterkeypress', key)
-        except KeyboardInterrupt:
+                    self.ee.emit('keypress', key)
+                    self.ee.emit('afterkeypress', key)
+        except (KeyboardInterrupt, CLIStopException):
             self.isrunning = False
 
     def _startlistener(self):
@@ -105,3 +110,4 @@ class CLI:
     def stop(self):
         if self.isrunning:
             self.stopflag = True
+            # raise CLIStopException

@@ -6,19 +6,18 @@ from pathlib import Path
 import readchar as rc
 import os
 from termgui.runutils import RequiresProcess
+from termgui import Env
 
-def main(args:list[str], cli):
+ARGS = [['file', 'file name or path']]
+
+def main(args):
+    cli = CLI.getcli()
     RequiresProcess(cli)
 
-    file = Path.cwd()
-    arg = ''
-    if len(args) > 0:
-        for a in args:
-            if not a.startswith('-'):
-                arg = a
-                file = file/arg
+    file = args.file
+    path = Path.cwd() / file
 
-    if file.is_file():
+    if path.is_file():
         Utils.clrscreen()      
 
         # for easy deletion and grouping
@@ -104,6 +103,5 @@ def main(args:list[str], cli):
         editor.focus()
 
         cli.draw()
-        
     else:
-        cli.get('out').error(f'\'{arg}\' is not a file!')
+        Env.terminal.error(f'\'{file}\' is not a file!')

@@ -1,17 +1,26 @@
 from pathlib import Path
 import os
+from termgui import Env
 
-def main(args:list[str], cli):
-    c = args[0]
-    match c:
-        case 'list'|'-l':
-            pkgs = os.scandir(Path(cli.get('home'))/'programs')
-            for p in pkgs:
-                cli.get('out').echo(os.path.splitext(p.name)[0])
-        case 'install':
-            pkgname = args[1]
-            cli.get('out').echo(cli.get('version'))
-        case 'update':
-            pass
-        case 'remove':
-            pass
+ARGS = [
+    ['(-l, --list)', 'list installed user packages'],
+    ['(-i, --install)', 'install package from net'],
+    ['(-r, --remove)', 'uninstall package'],
+    ['(-u, --update)', 'update package'],
+]
+
+# neeeeed subproccesses bro..
+
+def main(args):
+    # Env.terminal.echo(str(args))
+    if args.list:
+        pkgs = os.scandir(Path(Env.home)/'programs')
+        r = [os.path.splitext(p.name)[0] for p in pkgs]
+        return r
+    elif args.install:
+        # pkgname = args[1]
+        return Env.version
+    elif args.update:
+        pass
+    elif args.remove:
+        pass

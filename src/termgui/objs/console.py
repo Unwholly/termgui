@@ -83,6 +83,13 @@ class Console(UIObject):
         self.reposition()
         self.draw()
     
+    def echolines(self, v):
+        for l in v:
+            self.log.log(l)
+
+        self.reposition()
+        self.draw()
+    
     def error(self, v): self.echo(f'{Color.RED}{v}{SGR.RESET}')
 
     def readvalue(self):

@@ -1,16 +1,14 @@
 from pathlib import Path
 import os
+from termgui import Env
 
-def main(args:list[str], cli):
-    path = Path.cwd()
-    arg = ''
-    if len(args) > 0:
-        for a in args:
-            if not a.startswith('-'):
-                arg = a
-                path = path/arg
+ARGS = [['file', 'file to remove']]
+
+def main(args):
+    file = args.file
+    path = Path.cwd()/file
     
-    if Path(path).is_file():
+    if Path(file).is_file():
         path.unlink()
     else:
-        cli.get('out').error(f'File \'{arg}\' could not be found')
+        Env.terminal.error(f'File \'{file}\' could not be found')

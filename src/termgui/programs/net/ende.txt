@@ -15,3 +15,5 @@ first, check if the name is in the users 'hosts' file (basically cache).
 if it is, try to connect
 if it works, okay
 if not, fetch from dns server/lookup (and if that errors then its prolly invalid or not registers or typo yk)
+
+option to write programs in python ('raw') or in a custom... language thing????

@@ -14,9 +14,11 @@ class Process(CLI):
         super().__init__()
 
         self.onexit = onexit
-    
-    def exit(self):
-        self.stop()
+
+    def stop(self):
+        super().stop()
         CLI.setcli(self.returnto)
 
         if self.onexit is not None: self.onexit()
+    
+    def exit(self): self.stop()

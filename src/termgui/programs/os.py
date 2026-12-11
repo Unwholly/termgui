@@ -1,6 +1,11 @@
 from pathlib import Path
 import os
+from termgui import Env
 
-def main(args:list[str], cli):
-    if '-v' in args:
-        cli.get('out').echo(cli.get('version'))
+ARGS = [
+    ['(-v, --version)', 'prints the OS version']
+]
+
+def main(args):
+    if args.version:
+        return Env.version

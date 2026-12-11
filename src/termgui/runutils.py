@@ -1,4 +1,4 @@
-from . import Process
+from . import Process, Env
 from .exceptions import *
 from pathlib import Path
 
@@ -11,7 +11,7 @@ class RequiresNet():
     def __init__(self, p):
         # check based on logged in (can result in a false positive if the credentials are invalid)
 
-        home = Path(p.get('home'))
+        home = Path(Env.home)
         with open(home/'data/currentuser.txt', 'r') as f:
             u = f.read()
             lg1 = u.splitlines()

@@ -1,18 +1,18 @@
 from pathlib import Path
 import os
+from termgui import Env
 
-def main(args:list[str], cli):
-    path = Path.cwd()
-    arg = ''
-    if len(args) > 0:
-        for a in args:
-            if not a.startswith('-'):
-                arg = a
-                path = path/arg
+ARGS = [
+    ['file', 'Path to file (required)']
+]
+
+def main(args):
+    file = args.file
     
-    if Path(path).is_file():
-        with open(path,'r') as f:
-            for l in f.read().splitlines():
-                cli.get('out').echo(l)
+    dir = Path(Env.getcwd())/file
+    
+    if dir.is_file():
+        with open(dir,'r') as f:
+            return f.read().splitlines()
     else:
-        cli.get('out').error(f'File \'{arg}\' could not be found')
+        Env.terminal.error(f'File \'{file}\' could not be found')
