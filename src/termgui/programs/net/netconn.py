@@ -42,37 +42,56 @@ class NetConn:
         # self.checksum = 0 # 16-bit
 
         self.data = []
-    
+
+        # self.seq = DataField(0, DataType.num(4))
+
+        self.polls = {}
     
     def establish(self, dstaddr:str|int, dstport=None):
         pass
 
-    def startpolling(self, intervalms: int, reciever):
-        self.acknum = 0
+    def setseqnum(self, n:int):
+        self.ende.setnum(n, size=4, offset=0)
+
+    def incseqnum(self, n:int=1):
+        self.setseqnum(self.getseqnum()+1)
+
+    def getseqnum(self)->int:
+        return self.ende.getnum(size=4, offset=0)
+
+    def addpoll(self, intervalms: int, reciever)->Thread:
+        self.acknum = BaseEnde(self.getimg(self.target)).getnum(4,0)
+        self.setseqnum(self.getseqnum()+1)
         def poller():
             # while not event.wait(intervalms/1000):
             lastupdate = time.time()
-            while True:
+            while reciever in self.polls:
                 if  time.time() - lastupdate > intervalms/1000:
                     e = BaseEnde(self.getimg(self.target))
                     e.setoffset(0)
-                    seq = e.getnum(size=4)
+                    seq = e.getnum(4)
                     # if seq == self.acknum:
                     lastupdate = time.time()
                     if seq > self.acknum:
                         self.acknum = seq
                         content = e.getlenstr()
+                        # breakpoint()
                         reciever(self.target, content)
                         # try:
                         # except IndexError:
                         #     pass
 
         thread = Thread(target=poller)
-        thread.start()
+        if reciever in self.polls: pass # error?
+        self.polls[reciever] = thread
+        return thread
+
+    def removepoll(self, receiver):
+        del self.polls[receiver]
 
     def sendplain(self, data:str):
         self.ende.setoffset(0)
-        self.ende.setnum(self.seqnum, size=4)
+        self.setseqnum(self.seqnum)
         self.ende.setlenstr(data)
         # breakpoint()
         self.sendimg()

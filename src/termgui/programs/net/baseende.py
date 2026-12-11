@@ -32,7 +32,8 @@ class BaseEnde:
 
     def xyfrompxoffset(self, offset:int)->tuple[int,int]:
         # if offset >= (self.w-1)*(self.h-1): return (self.w-1,self.h-1)
-        if offset >= self.w*self.h: raise IndexError('Pixel offset out of bounds')
+        # raise Exception(self.w, self.h)
+        if offset >= self.w*self.h: raise IndexError(f'Pixel offset out of bounds ({self.w}, {self.h})')
         return (offset%self.w, offset//self.w)
 
     def _setpx(self, xy:tuple[int,int]|list[int], value:float|tuple[int,...]):

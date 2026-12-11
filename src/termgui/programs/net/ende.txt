@@ -9,3 +9,9 @@ UDP-esque: just put it out there for any device to recieve
 
 some applications start up and run in the backrgound, listening to ports.
 or maybe they all do? no. idk?
+
+dns
+first, check if the name is in the users 'hosts' file (basically cache).
+if it is, try to connect
+if it works, okay
+if not, fetch from dns server/lookup (and if that errors then its prolly invalid or not registers or typo yk)

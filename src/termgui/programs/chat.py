@@ -67,7 +67,6 @@ def main(args:list[str], cli):
                     f.write(str(myaddr)+'\n')
                     f.close() 
 
-            conn = NetConn(myaddr, a2, session)
             # conn.establish(a2)
 
             def onsubmit(e):
@@ -77,6 +76,12 @@ def main(args:list[str], cli):
                     case _:
                         log.log(f'{Color.MAGENTA}{e.value}{Color.DEFAULT}')
                         conn.sendplain(str(e.value))
+
+            def reciever(sourceaddr: int, content: str):
+                log.log(content)
+    
+            conn = NetConn(myaddr, a2, session)
+            poll = conn.addpoll(600, reciever)
             
             screen = ObjectCollection(cli)
             screen.pos(x=0,y=0)
@@ -112,20 +117,18 @@ def main(args:list[str], cli):
 
             def exit():
                 nonlocal screen
+                conn.removepoll(reciever)
                 
                 screen.unlisten()
                 screen.hide()
 
                 Utils.clrscreen()
                 cli.exit()
+
             
             inp.bind(rc.key.CTRL_X, exit)
 
-            def reciever(sourceaddr: int, content: str):
-                log.log(content)
-
-            conn.startpolling(500, reciever)
-
+            poll.start()
 
             # First, initiate the connection via a handshake
             
