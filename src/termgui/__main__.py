@@ -4,7 +4,7 @@ import os
 from .parsecmd import parse
 from .boot import boot
 from .run import run, ProgramNotFoundError
-from . import Utils, CLI, Console, Process, __version__, Env, Args
+from . import Utils, CLI, Console, Process, __version__, Env, Args, RU
 from .exceptions import *
 from ansicli import Color
 from .programs._utils.tabfn import tabfn
@@ -43,48 +43,28 @@ def _run(e):
 
 def _done():
     cli = CLI.getcli()
-    home = Env.home
-    cwd = Env.cwd
-    til = Env.til
-    out = Env.term
+    out = Env.terminal
 
     out.show()
     out.focus()
     
     # prevent escape
-    if not Path.cwd().is_relative_to(home):
-        os.chdir(home)
+    if not Path.cwd().is_relative_to(Env.ROOT):
+        os.chdir(Env.ROOT)
 
-    # Strip outside
-    cwd = str(Path.cwd())[til:]
-    cli.set('cwd', cwd)
-    Env.cwd = cwd
-
-    out.setprompt(f'~{cwd.replace('\\', '/')} $ ')
+    out.setprompt(f'{RU.pathstr('.')} $ ')
 
     # out.focus()
 
 if __name__ == '__main__':
     boot()
-    home = str(Path.cwd())
-    til = len(str(home))
-    cwd = home[til:]
 
     Utils.clrscreen()
     cli = CLI()
-    cli.set('home', home)
-    cli.set('til', til)
-    cli.set('cwd', cwd)
-    cli.set('version', __version__)
+    Env.VERSION = __version__
 
-    Env.home = home
-    Env.til = til
-    Env.cwd = cwd
-    Env.version = __version__
-
-    cons = Console(cli, onsubmit=_run, prompt=f'~{cwd.replace('\\', '/')} $ ', tabcomplete=tabfn)
+    cons = Console(cli, onsubmit=_run, prompt=f'{RU.pathstr('.')} $ ', tabcomplete=tabfn)
     cons.prompt.style.color = Color.BLUE
-    cli.set('out', cons)
     Env.term = cons
     Env.terminal = Env.term
 

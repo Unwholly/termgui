@@ -2,25 +2,20 @@ import os
 from pathlib import Path
 import importlib
 import importlib.util
-from . import ProgramClosedException, Env
+from . import ProgramClosedException, Env, RU
 import argparse
 
 class ProgramNotFoundError(Exception): pass
 
-def find(prog:str,home:str):
-    # System
-    pkg = Path(__file__).parent / 'programs'
-    files = os.listdir(pkg)
-    fn = f'{prog}.py'
-    if prog in files and Path(pkg/prog).is_dir(): return pkg / prog / fn
-    elif fn in files: return pkg / fn
-    
-    # User
-    files = os.listdir(f'{home}/programs')
-    fn = f'{prog}.py'
-    if prog in files and Path(f'{home}/programs/{prog}').is_dir(): return Path.cwd() / 'programs' / prog / fn
-    elif fn in files: return Path.cwd() / 'programs' / fn
+def find(prog:str):
+    PATH = Env.aslist(Env.PATH)
 
+    for dir in PATH:
+        d = RU.pathabs(dir)
+        files = os.listdir(d)
+        fn = f'{prog}.py'
+        if fn in files and Path(d/fn).is_file(): return Path(d/fn)
+        
     raise ProgramNotFoundError(f'program \'{prog}\' not found!')
 
 def _constructparser(p:argparse.ArgumentParse, a:list):
@@ -36,7 +31,7 @@ def run(identifier: str, args: list[str], cli):
         args = args[:args.index(outputop)]
     
     # Absolute path
-    f = find(identifier,Env.home)
+    f = find(identifier)
 
     spec = importlib.util.spec_from_file_location(identifier, str(f))
     prog = importlib.util.module_from_spec(spec)
@@ -59,6 +54,9 @@ def run(identifier: str, args: list[str], cli):
                 sub = a[2]
         elif len(a) > 2:
             sub = a[2]
+        
+        if '=' in namestr:
+            namestr,options['default'] = namestr.split('=')
 
         if namestr.startswith('(') and namestr.endswith(')'):
             options['action'] = 'store_true'
@@ -88,13 +86,13 @@ def run(identifier: str, args: list[str], cli):
                 
                 if outputop is not None and outputfile is not None:
                     if isinstance(o, list): o = '\n'.join(o)
-                    if (Path(Env.getcwd())/outputfile).is_relative_to(Env.home):
+                    if (Path(RU.getcwd())/outputfile).is_relative_to(RU.gethome()):
                         match outputop:
                             case '>':
-                                with open(Path(Env.getcwd())/outputfile, 'w') as f:
+                                with open(RU.getcwd()/outputfile, 'w') as f:
                                     f.write(o)
                             case '>>':
-                                with open(Path(Env.getcwd())/outputfile, 'a') as f:
+                                with open(RU.getcwd()/outputfile, 'a') as f:
                                     f.write(f'\n{o}')
                     else:
                         Env.terminal.error('Disallowed file location!')

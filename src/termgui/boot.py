@@ -1,7 +1,7 @@
 from pathlib import Path
-import os
+import os, shutil
 
-from . import __version__
+from . import __version__, Env, RU
 
 def boot():
     print(f'Booting termgui v{__version__}')
@@ -16,8 +16,17 @@ def boot():
     app = p / 'termgui'
 
     dirs = [
-        'programs',
-        'data'
+        'bin',
+        'lib',
+        'mnt',
+        'media',
+        'root',
+        'home',
+        'usr',
+        'usr/bin',
+        'usr/lib',
+        'usr/local',
+        'usr/local/bin',
     ]
 
     if not app.is_dir():
@@ -31,3 +40,25 @@ def boot():
             Path(app / p).mkdir()
 
     os.chdir(app)
+
+    RU.setroot(app)
+
+    Env.HOME = '/root'
+
+    try:
+        Env.loadfromfile(RU.pathabs('~/.profile'))
+    except FileNotFoundError:
+        with open(RU.pathabs('~/.profile'), 'w') as f: f.close()
+    
+        Env.HOME = '/root'
+        Env.CWD = '/root'
+        Env.PATH = '/usr/local/bin:/usr/bin:/bin'
+    
+        Env.export(RU.pathabs('~/.profile'), 'HOME')
+        Env.export(RU.pathabs('~/.profile'), 'CWD')
+        Env.export(RU.pathabs('~/.profile'), 'PATH')
+
+    RU.setcwd(Env.HOME)
+    
+    shutil.copytree(Path(__file__).parent / 'programs', RU.getroot()/'bin', dirs_exist_ok=True)
+    # breakpoint()
