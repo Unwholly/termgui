@@ -12,19 +12,19 @@ ARGS = [['file', 'file name or path']]
 
 def main(args):
     cli = CLI.getcli()
-    RequiresProcess(cli)
 
     file = args.file
     path = RU.pathabs(file)
 
     if path.is_file():
+        RequiresProcess(cli)
         Utils.clrscreen()      
 
         # for easy deletion and grouping
         edit = ObjectCollection(cli)
         edit.size(w=cli.getw(), h=cli.geth())
 
-        path = str(file)
+        # path = str(file)
         lines = []
 
         with open(path,'r') as f:

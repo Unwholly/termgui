@@ -37,9 +37,9 @@ def _run(e):
         log.log(f'{Color.RED}Invalid net login credentials.{Color.DEFAULT}')
     except ProgramNotFoundError as ex:
         Env.term.error(f'{ex}')
-    # except Exception as ex:
-    #     # raise e
-    #     cli.get('out').error(f'{ex}')
+    except Exception as ex:
+        # raise e
+        RU.error(f'{ex}')
 
 def _done():
     cli = CLI.getcli()
