@@ -21,6 +21,8 @@ class Environ:
     
     def aslist(self, value)->list:
         return value.split(':')
+    
+    def isset(self, name)->boolean: return name in self.vars
 
     def export(self, path, name):
         with open(path, 'r') as f:

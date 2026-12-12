@@ -1,12 +1,10 @@
-from pathlib import Path
-import os
-from termgui import Env
+from termgui import RU
 
 ARGS = [['file', 'file to create/update']]
 
 def main(args):
     file = args.file
-    path = Path.cwd()/file
+    path = RU.pathabs(file)
     
     try:
         with open(path, 'x') as f: f.close()

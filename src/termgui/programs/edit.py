@@ -6,7 +6,7 @@ from pathlib import Path
 import readchar as rc
 import os
 from termgui.runutils import RequiresProcess
-from termgui import Env
+from termgui import Env, RU
 
 ARGS = [['file', 'file name or path']]
 
@@ -15,7 +15,7 @@ def main(args):
     RequiresProcess(cli)
 
     file = args.file
-    path = Path.cwd() / file
+    path = RU.pathabs(file)
 
     if path.is_file():
         Utils.clrscreen()      
@@ -104,4 +104,4 @@ def main(args):
 
         cli.draw()
     else:
-        Env.terminal.error(f'\'{file}\' is not a file!')
+        RU.error(f'\'{file}\' is not a file!')

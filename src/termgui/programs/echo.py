@@ -1,6 +1,5 @@
 from pathlib import Path
 import os
-from termgui import Env
 
 ARGS = [['text', 'thing to echo']]
 

@@ -1,5 +1,6 @@
 .venv/
 .venv314/
+.venv314/
 .vscode/
 
 dist/

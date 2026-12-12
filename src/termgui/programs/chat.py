@@ -8,9 +8,11 @@ from termgui.runutils import RequiresNet
 
 from termgui.programs.net.netconn import NetConn
 
-from termgui import Env
+from termgui import Env, RU
 
 import scratchattach as sa
+
+import os
 
 ARGS = [
     ['[--connect, -c]', 'connect to a host. supply host address.']
@@ -20,20 +22,66 @@ def main(args):
     cli = CLI.getcli()
 
     RequiresProcess(cli)
-    RequiresNet(cli)
 
-    home = Path(Env.home)
+    home = RU.gethome()
 
-    with open(home/'data/currentuser.txt', 'r') as f:
-        u = f.read().splitlines()
-        user = u[0]
-        f.close()
-    with open(home/'data/users.txt', 'r') as f:
-        u = f.read().splitlines()
-        i = u.index(user)
-        us = u[i+1]
-        ps = u[i+2]
-        f.close()
+    cfg = RU.pathabs(f'{Env.XDG_CONFIG_HOME}/chat')
+    cfgfile = cfg/'users'
+
+    if not Path(cfg).is_dir(): os.mkdir(cfg)
+
+    def readconfig():
+        curry = ''
+        usrs = {}
+        try:
+            with open(cfgfile, 'r') as f:
+                lines = f.read().splitlines()
+                for l in lines:
+                    if l.strip() != '':
+                        u,values=l.split('=')
+                        if u == '':
+                            curry = values
+                        else:
+                            us,ps = values.split(':')
+                            usrs[u]=(us,ps)
+
+                f.close()
+        except FileNotFoundError:
+            with open(cfgfile, 'w') as f:
+                f.write('')
+                f.close()
+            
+        return (curry,usrs)
+    
+    def writeconfig(c:str,u:dict):
+        with open(cfgfile, 'w') as f:
+            if c != '':
+                f.write(f'={c}\n')
+
+            for un,lg in u:
+                us,ps = lg
+                f.write(f'{un}={us}:{ps}')
+
+            f.close()
+
+    def getcurrentuser(): return readconfig()[0]
+    def setcurrentuser(us:str):
+        c,u = readconfig()
+        c = us
+        writeconfig(c,u)
+    
+    def getuser(us:str): return readconfig()[1][us]
+    def adduser(us:str,un:str,ps:str):
+        c,u = readconfig()
+        u[us] = (un,ps)
+        writeconfig(c,u)
+    
+    user,us = readconfig()
+    RequiresNet(cli, user, us)
+    
+    u = getcurrentuser()
+    us,ps = getuser(u)
+
 
     session = sa.login(us,ps)
 
@@ -41,14 +89,14 @@ def main(args):
         Utils.clrscreen()
 
         try:
-            with open(home/f'data/.{us}.txt', 'x') as f:
+            with open(f'{cfg}/.{us}', 'x') as f:
                 f.write('')
                 f.close()
         except FileExistsError:
             pass
         
         imgs = {}
-        with open(home/f'data/.{us}.txt', 'r') as f:
+        with open(f'{cfg}/.{us}', 'r') as f:
             im = f.read().splitlines()
             for i in range(0,len(im),2):
                 imgs[im[i]] = im[i+1]
@@ -59,7 +107,7 @@ def main(args):
             myaddr = int(imgs['COM'])
         else:
             myaddr = session.create_project(title='COM').id
-            with open(home/f'data/.{us}.txt', 'a') as f:
+            with open(f'{cfg}/.{us}', 'a') as f:
                 f.write('COM\n')
                 f.write(str(myaddr)+'\n')
                 f.close() 

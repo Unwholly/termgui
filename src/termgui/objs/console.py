@@ -46,7 +46,7 @@ class Console(UIObject):
         if self.tabvalue is None:
             self.tabvalue = self.input.value
             self.tabidx = 0
-        self.input.value = self.tabcomplete(self.tabvalue, Path.cwd(), self.tabidx)
+        self.input.value = self.tabcomplete(self.tabvalue, '.', self.tabidx)
         self.tabidx += 1
     
     def remove(self):

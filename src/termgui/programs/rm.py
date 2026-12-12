@@ -1,12 +1,12 @@
 from pathlib import Path
 import os
-from termgui import Env
+from termgui import RU
 
 ARGS = [['file', 'file to remove']]
 
 def main(args):
     file = args.file
-    path = Path.cwd()/file
+    path = RU.pathabs(file)
     
     if Path(file).is_file():
         path.unlink()

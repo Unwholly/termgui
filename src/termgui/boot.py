@@ -21,6 +21,7 @@ def boot():
         'mnt',
         'media',
         'root',
+        'root/.config',
         'home',
         'usr',
         'usr/bin',
@@ -53,12 +54,16 @@ def boot():
         Env.HOME = '/root'
         Env.CWD = '/root'
         Env.PATH = '/usr/local/bin:/usr/bin:/bin'
+        Env.XDG_DATA_HOME = '~/.local/share'
+        Env.XDG_CONFIG_HOME = '~/.config'
     
         Env.export(RU.pathabs('~/.profile'), 'HOME')
         Env.export(RU.pathabs('~/.profile'), 'CWD')
         Env.export(RU.pathabs('~/.profile'), 'PATH')
+        Env.export(RU.pathabs('~/.profile'), 'XDG_DATA_HOME')
+        Env.export(RU.pathabs('~/.profile'), 'XDG_CONFIG_HOME')
 
     RU.setcwd(Env.HOME)
-    
+
     shutil.copytree(Path(__file__).parent / 'programs', RU.getroot()/'bin', dirs_exist_ok=True)
     # breakpoint()

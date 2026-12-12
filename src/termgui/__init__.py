@@ -5,7 +5,6 @@ from importlib.metadata import version, PackageNotFoundError
 from .exceptions import *
 import warnings
 import scratchattach as sa
-from .args import Args
 from .runutils import RU
 
 

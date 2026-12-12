@@ -1,6 +1,6 @@
 from pathlib import Path
 import os
-from termgui import Env
+from termgui import RU, Env
 
 ARGS = [
     ['(-l, --list)', 'list installed user packages'],
@@ -14,12 +14,12 @@ ARGS = [
 def main(args):
     # Env.terminal.echo(str(args))
     if args.list:
-        pkgs = os.scandir(Path(Env.home)/'programs')
+        pkgs = os.scandir(RU.getroot()/'programs')
         r = [os.path.splitext(p.name)[0] for p in pkgs]
         return r
     elif args.install:
         # pkgname = args[1]
-        return Env.version
+        return Env.VERSION
     elif args.update:
         pass
     elif args.remove:
