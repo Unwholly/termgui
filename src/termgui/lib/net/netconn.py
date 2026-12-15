@@ -1,4 +1,3 @@
-from .baseende import BaseEnde
 from scratchattach import Session
 import requests
 from PIL import Image
@@ -6,6 +5,10 @@ from pathlib import Path
 from io import BytesIO
 from threading import Thread
 import time
+from termgui import lib
+
+baseende = lib('net/baseende')
+BaseEnde = baseende.BaseEnde
 
 class NetConn:
     def __init__(self, addr:int|str, target:int|str, session:Session):

@@ -1,13 +1,13 @@
 from pathlib import Path
-import os
+import os, sys
 
 from .parsecmd import parse
 from .boot import boot
 from .run import run, ProgramNotFoundError
-from . import Utils, CLI, Console, Process, __version__, Env, RU
+from . import Utils, CLI, Console, Process, __version__, Env, RU, lib
 from .exceptions import *
 from ansicli import Color
-from .programs._utils.tabfn import tabfn
+
 
 def _run(e):
     # inp = input(f'~{cwd.replace('\\', '/')} $ ')
@@ -38,7 +38,7 @@ def _run(e):
     except ProgramNotFoundError as ex:
         Env.term.error(f'{ex}')
     except Exception as ex:
-        # raise e
+        if '--no-catch' in sys.argv: raise ex
         RU.error(f'{ex}')
 
 def _done():
@@ -63,11 +63,12 @@ if __name__ == '__main__':
     cli = CLI()
     Env.VERSION = __version__
 
+    tabfn = lib('_utils/tabfn')
+
     cons = Console(cli, onsubmit=_run, prompt=f'{RU.pathstr('.')} $ ', tabcomplete=tabfn)
     cons.prompt.style.color = Color.BLUE
     Env.term = cons
     Env.terminal = Env.term
-    RU.terminal = Env.terminal
 
     cons.focus()
 

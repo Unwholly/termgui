@@ -1,3 +1,5 @@
+#include <net/netconn>
+
 from termgui import Utils, String, UIStyle, Textbox, Log, ObjectCollection, CLI
 from datetime import date, datetime
 from ansicli import Color, BgColor
@@ -6,9 +8,9 @@ import readchar as rc
 from termgui.runutils import RequiresProcess
 from termgui.runutils import RequiresNet
 
-from termgui.programs.net.netconn import NetConn
+# from net.netconn import NetConn
 
-from termgui import Env, RU
+from termgui import Env, RU, lib
 
 import scratchattach as sa
 
@@ -19,68 +21,26 @@ ARGS = [
 ]
 
 def main(args):
+    netconn = lib('net/netconn')
+    config = lib('net/config')
+    NetConn = netconn.NetConn
+
+    cfg = config.cfg
+
     cli = CLI.getcli()
 
     RequiresProcess(cli)
 
     home = RU.gethome()
 
-    cfg = RU.pathabs(f'{Env.XDG_CONFIG_HOME}/chat')
-    cfgfile = cfg/'users'
-
-    if not Path(cfg).is_dir(): os.mkdir(cfg)
-
-    def readconfig():
-        curry = ''
-        usrs = {}
-        try:
-            with open(cfgfile, 'r') as f:
-                lines = f.read().splitlines()
-                for l in lines:
-                    if l.strip() != '':
-                        u,values=l.split('=')
-                        if u == '':
-                            curry = values
-                        else:
-                            us,ps = values.split(':')
-                            usrs[u]=(us,ps)
-
-                f.close()
-        except FileNotFoundError:
-            with open(cfgfile, 'w') as f:
-                f.write('')
-                f.close()
-            
-        return (curry,usrs)
+       
+    data = config.readconfig()
+    RequiresNet(cli, data['current'], data['users'])
     
-    def writeconfig(c:str,u:dict):
-        with open(cfgfile, 'w') as f:
-            if c != '':
-                f.write(f'={c}\n')
-
-            for un,lg in u:
-                us,ps = lg
-                f.write(f'{un}={us}:{ps}')
-
-            f.close()
-
-    def getcurrentuser(): return readconfig()[0]
-    def setcurrentuser(us:str):
-        c,u = readconfig()
-        c = us
-        writeconfig(c,u)
-    
-    def getuser(us:str): return readconfig()[1][us]
-    def adduser(us:str,un:str,ps:str):
-        c,u = readconfig()
-        u[us] = (un,ps)
-        writeconfig(c,u)
-    
-    user,us = readconfig()
-    RequiresNet(cli, user, us)
-    
-    u = getcurrentuser()
-    us,ps = getuser(u)
+    u = config.getcurrentuser()
+    usr = config.getuser(u)
+    us = usr['username']
+    ps = usr['password']
 
 
     session = sa.login(us,ps)

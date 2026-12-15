@@ -8,7 +8,9 @@ import os
 from termgui.runutils import RequiresProcess, RequiresWait
 import scratchattach as sa
 
-from termgui import Env, RU
+from termgui import Env, lib
+
+RU = lib('runutils')
 
 # from termgui.programs.net.baseende import BaseEnde
 # from termgui.programs.net.chatende import ChatEnde
@@ -25,63 +27,13 @@ ARGS = [
 ]
 
 def main(args):
+    config = lib('net/config')
     cli = CLI.getcli()
     # RequiresProcess(cli)
 
     # RU.error(str(args))
 
     home = RU.gethome()
-
-    cfg = RU.pathabs(f'{Env.XDG_CONFIG_HOME}/chat')
-    cfgfile = cfg/'users'
-
-    if not Path(cfg).is_dir(): os.mkdir(cfg)
-
-    def readconfig()->tuple(str,dict):
-        curry = ''
-        usrs = {}
-        try:
-            with open(cfgfile, 'r') as f:
-                lines = f.read().splitlines()
-                for l in lines:
-                    if l.strip() != '':
-                        u,values=l.split('=')[0:2]
-                        if u == '':
-                            curry = values
-                        else:
-                            us,ps = values.split(':')
-                            usrs[u]=(us,ps)
-
-                f.close()
-        except FileNotFoundError:
-            with open(cfgfile, 'w') as f:
-                f.write('')
-                f.close()
-            
-        return (curry,usrs)
-    
-    def writeconfig(c:str,u:dict):
-        with open(cfgfile, 'w') as f:
-            if c != '':
-                f.write(f'={c}\n')
-
-            for un,lg in u.items():
-                us,ps = lg
-                f.write(f'{un}={us}:{ps}')
-
-            f.close()
-
-    def getcurrentuser(): return readconfig()[0]
-    def setcurrentuser(us:str):
-        c,u = readconfig()
-        c = us
-        writeconfig(c,u)
-    
-    def getuser(us:str): return readconfig()[1][us]
-    def adduser(us:str,un:str,ps:str):
-        c,u = readconfig()
-        u[us] = (un,ps)
-        writeconfig(c,u)
 
     if args.connect is not None:
         a2 = int(args.connect)
@@ -92,14 +44,14 @@ def main(args):
         except IndexError:
             RU.error('Missing argument `user`')
         else:
-            curry,users = readconfig()
+            users = config.getusers()
 
             if user not in users:
                 RU.error('Invalid user')
             else:
-                setcurrentuser(user)
+                config.setcurrentuser(user)
     elif args.logout:
-        setcurrentuser('')
+        config.setcurrentuser('')
     elif args.signup:
         RequiresWait(cli)
 
@@ -111,7 +63,7 @@ def main(args):
             nonlocal username
             username = e.value
 
-            curry,users = readconfig()
+            users = config.getusers()
 
             if username in users:
                 out.error('User already exists')
@@ -140,7 +92,7 @@ def main(args):
             nonlocal oldsubmit
             user = e.value
 
-            curry,users = readconfig()
+            users = config.getusers()
 
             if user in users:
                 out.error('User already exists, choose another!')
@@ -151,12 +103,12 @@ def main(args):
 
                 home = RU.gethome()
 
-                adduser(str(user), str(username), str(password))
-                setcurrentuser(str(user))
+                config.adduser(str(user), str(username), str(password))
+                config.setcurrentuser(str(user))
 
                 cli.done()
         
-        out = RU.terminal
+        out = Env.terminal
         out.echo('Sign up at: https://scratch.mit.edu/join, then enter infomration belo:;;;;;;;;;yeah')
         oldsubmit = out.onsubmit
         out.onsubmit = next

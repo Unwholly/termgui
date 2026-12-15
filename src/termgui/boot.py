@@ -1,5 +1,5 @@
 from pathlib import Path
-import os, shutil
+import os, shutil, sys
 
 from . import __version__, Env, RU
 
@@ -65,5 +65,7 @@ def boot():
 
     RU.setcwd(Env.HOME)
 
-    shutil.copytree(Path(__file__).parent / 'programs', RU.getroot()/'bin', dirs_exist_ok=True)
+    if not '--dev' in sys.argv:
+        shutil.copytree(Path(__file__).parent / 'bin', RU.getroot()/'bin', dirs_exist_ok=True)
+        shutil.copytree(Path(__file__).parent / 'lib', RU.getroot()/'lib', dirs_exist_ok=True)
     # breakpoint()

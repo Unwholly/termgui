@@ -1,4 +1,4 @@
-import os
+import os, sys
 from pathlib import Path
 import importlib
 import importlib.util
@@ -9,14 +9,40 @@ class ProgramNotFoundError(Exception): pass
 
 def find(prog:str):
     PATH = Env.aslist(Env.PATH)
+    # raise Exception(PATH)
+
+    isdev = '--dev' in sys.argv
 
     for dir in PATH:
-        d = RU.pathabs(dir)
-        files = os.listdir(d)
-        fn = f'{prog}.py'
-        if fn in files and Path(d/fn).is_file(): return Path(d/fn)
+        if isdev:
+            d = Path(f'{Path(__file__).parent}{dir}')
+            # raise ProgramNotFoundError(d)
+        else:
+            d = RU.pathabs(dir)
+        if os.path.isdir(d):
+            # files = os.listdir(d)
+            fn = f'{prog}.py'
+            # if fn in files and Path(d/fn).is_file(): return Path(d/fn)
+            if Path(d/fn).is_file(): return Path(d/fn)
         
     raise ProgramNotFoundError(f'program \'{prog}\' not found!')
+
+def findlib(prog:str):
+    isdev = '--dev' in sys.argv
+    dir = '/lib'
+    if isdev:
+        d = Path(f'{Path(__file__).parent}{dir}')
+        # raise ProgramNotFoundError(d)
+    else:
+        d = RU.pathabs(dir)
+    if os.path.isdir(d):
+        # files = os.listdir(d)
+        fn = f'{prog}.py'
+        # if fn in files and Path(d/fn).is_file(): return Path(d/fn)
+        if Path(d/fn).is_file(): return Path(d/fn)
+        
+    raise ProgramNotFoundError(f'program \'{prog}\' not found!')
+
 
 def _constructparser(p:argparse.ArgumentParse, a:list):
     pass

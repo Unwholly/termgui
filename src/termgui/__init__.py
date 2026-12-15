@@ -6,7 +6,7 @@ from .exceptions import *
 import warnings
 import scratchattach as sa
 from .runutils import RU
-
+from .lib import lib
 
 warnings.filterwarnings('ignore', category=sa.LoginDataWarning)
 
