@@ -1,6 +1,8 @@
-from pathlib import Path
+from termgui import lib
 import os
-from termgui import RU, Env
+
+RU = lib('runutils')
+Env = lib('env').Env
 
 ARGS = [
     ['(-l, --list)', 'list installed user packages'],

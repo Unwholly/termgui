@@ -1,6 +1,6 @@
-from pathlib import Path
-import os
-from termgui import RU
+from termgui import lib
+
+RU = lib('runutils')
 
 ARGS = [
     ['file', 'Path to file (required)']
@@ -15,4 +15,4 @@ def main(args):
         with open(dir,'r') as f:
             return f.read().splitlines()
     else:
-        RU.error(f'File \'{file}\' could not be found')
+        raise Exception(f'File \'{file}\' could not be found')

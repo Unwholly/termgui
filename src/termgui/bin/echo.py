@@ -1,6 +1,3 @@
-from pathlib import Path
-import os
-
 ARGS = [['text', 'thing to echo']]
 
 def main(args):

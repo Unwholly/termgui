@@ -1,20 +1,14 @@
-from termgui.objs import Utils, CLI, Textarea, String, UIStyle, LineNumbers, ObjectCollection, ObjectGrid
-from termgui import ProgramClosedException
-from datetime import date, datetime
-from ansicli import Color, BgColor
-from pathlib import Path
-import readchar as rc
-import os
-from termgui.runutils import RequiresProcess, RequiresWait
+from termgui import lib
+
+Env = lib('env').Env
+Utils = lib('ui/utils').Utils
+CLI = lib('ui/cli').CLI
+ret = lib('ret').ret
+
 import scratchattach as sa
 
-from termgui import Env, lib
 
 RU = lib('runutils')
-
-# from termgui.programs.net.baseende import BaseEnde
-# from termgui.programs.net.chatende import ChatEnde
-# from termgui.programs.net.imginterface import ImgInterface
 
 #packet sniffer / network monitor maybe?
 #and utility for sending/recieving data in general...
@@ -29,11 +23,9 @@ ARGS = [
 def main(args):
     config = lib('net/config')
     cli = CLI.getcli()
-    # RequiresProcess(cli)
-
-    # RU.error(str(args))
 
     home = RU.gethome()
+    cli.awaitret()
 
     if args.connect is not None:
         a2 = int(args.connect)
@@ -53,8 +45,6 @@ def main(args):
     elif args.logout:
         config.setcurrentuser('')
     elif args.signup:
-        RequiresWait(cli)
-
         username = ''
         password = ''
         user = ''
@@ -106,7 +96,7 @@ def main(args):
                 config.adduser(str(user), str(username), str(password))
                 config.setcurrentuser(str(user))
 
-                cli.done()
+                cli.stop()
         
         out = Env.terminal
         out.echo('Sign up at: https://scratch.mit.edu/join, then enter infomration belo:;;;;;;;;;yeah')

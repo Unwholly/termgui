@@ -1,6 +1,7 @@
-from pathlib import Path
+from termgui import lib
 import os
-from termgui import RU, Env
+
+RU = lib('runutils')
 
 def tabfn(part:str, dir:str, n:int):
     splitpart = part.split(' ')

@@ -1,6 +1,8 @@
+from termgui import lib
 from pathlib import Path
-import os
-from termgui import RU
+
+RU = lib('runutils')
+Env = lib('env').Env
 
 ARGS = [['file', 'file to remove']]
 

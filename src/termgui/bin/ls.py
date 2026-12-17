@@ -1,6 +1,8 @@
-from pathlib import Path
+from termgui import lib
 import os
-from termgui import Env, RU
+from pathlib import Path
+
+RU = lib('runutils')
 
 ARGS = [
     ['[path]=.', 'Path to directory (optional, defaults to current)']
@@ -20,4 +22,4 @@ def main(args):
             toecho.append(i)
         return toecho
     else:
-        RU.error(f'Directory \'{path}\' could not be found')
+        raise Exception(f'Directory \'{path}\' could not be found')

@@ -1,6 +1,9 @@
+from termgui import lib
 import os
 from pathlib import Path
-from termgui import RU, Env
+
+RU = lib('runutils')
+Env = lib('env').Env
 
 cfg = RU.pathabs(f'{Env.XDG_CONFIG_HOME}/chat')
 cfgfile = cfg/'users'

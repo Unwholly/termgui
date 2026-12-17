@@ -1,8 +1,11 @@
-from termgui import Process, Env
-from .exceptions import *
+from termgui import lib
+# from .exceptions import *
 from pathlib import Path
 import os
 from functools import wraps
+
+Process = lib('ui/process').Process
+Env = lib('env').Env
 
 terminal = None
 
@@ -32,13 +35,13 @@ def pathres(path):
 
     return p
 
-def pathabs(path): return RU.pathres(path)
-def pathrel(path): return Path(f'/{RU.pathres(path).relative_to(Env.ROOT)}')
+def pathabs(path): return pathres(path)
+def pathrel(path): return Path(f'/{pathres(path).relative_to(Env.ROOT)}')
 def pathstr(path):
-    p = RU.pathrel(path)
+    p = pathrel(path)
     home = Env.HOME
     root = Env.ROOT
-    p = RU.pathrel(path)
+    p = pathrel(path)
     if p.is_relative_to(home):
         rel = p.relative_to(home)
         if rel == '.': rel = ''

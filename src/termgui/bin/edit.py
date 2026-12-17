@@ -1,12 +1,21 @@
-from termgui.objs import Utils, CLI, Textarea, String, UIStyle, LineNumbers, ObjectCollection, ObjectGrid
-from termgui import ProgramClosedException
-from datetime import date, datetime
-from ansicli import Color, BgColor
+from termgui import lib
+
+Utils = lib('ui/utils').Utils
+CLI = lib('ui/cli').CLI
+Textarea = lib('ui/textarea').Textarea
+String = lib('ui/string').String
+UIStyle = lib('ui/uistyle').UIStyle
+LineNumbers = lib('ui/linenumbers').LineNumbers
+ObjectCollection = lib('ui/objectcollection').ObjectCollection
+ObjectGrid = lib('ui/objectgrid').ObjectGrid
+
+RU = lib('runutils')
+RequiresNet = RU.RequiresNet
+
+NetConn = lib('net/netconn').NetConn
+
 from pathlib import Path
 import readchar as rc
-import os
-from termgui.runutils import RequiresProcess
-from termgui import Env, RU
 
 ARGS = [['file', 'file name or path']]
 
@@ -16,8 +25,10 @@ def main(args):
     file = args.file
     path = RU.pathabs(file)
 
+    # raise Exception(path)
+
     if path.is_file():
-        RequiresProcess(cli)
+        cli.awaitret()
         Utils.clrscreen()      
 
         # for easy deletion and grouping
@@ -85,7 +96,7 @@ def main(args):
 
             Utils.clrscreen()
             # cli.draw()
-            cli.exit()
+            cli.stop()
             # breakpoint()
         
         def save():
@@ -104,4 +115,4 @@ def main(args):
 
         cli.draw()
     else:
-        RU.error(f'\'{file}\' is not a file!')
+        raise Exception(f'\'{file}\' is not a file!')

@@ -95,8 +95,11 @@ class CLI:
                 if self.isinstance():
                     key = rc.readkey()
 
-                    self.ee.emit('keypress', key)
-                    self.ee.emit('afterkeypress', key)
+                    if self.isinstance(): ee = self.ee
+                    else: ee = self.getcli().ee
+
+                    ee.emit('keypress', key)
+                    ee.emit('afterkeypress', key)
         except (KeyboardInterrupt, CLIStopException):
             self.isrunning = False
 
@@ -112,4 +115,5 @@ class CLI:
         if self.isrunning:
             self.stopflag = True
             self.removealllisteners()
+            # self.listener.
             # raise CLIStopException

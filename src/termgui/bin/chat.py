@@ -1,20 +1,21 @@
-#include <net/netconn>
+from termgui import lib
 
-from termgui import Utils, String, UIStyle, Textbox, Log, ObjectCollection, CLI
-from datetime import date, datetime
-from ansicli import Color, BgColor
-from pathlib import Path
+Utils = lib('ui/utils').Utils
+String = lib('ui/string').String
+UIStyle = lib('ui/uistyle').UIStyle
+Textbox = lib('ui/textbox').Textbox
+Log = lib('ui/log').Log
+ObjectCollection = lib('ui/objectcollection').ObjectCollection
+CLI = lib('ui/cli').CLI
+
+RU = lib('runutils')
+RequiresNet = RU.RequiresNet
+
+NetConn = lib('net/netconn').NetConn
+
+from ansicli import Color
 import readchar as rc
-from termgui.runutils import RequiresProcess
-from termgui.runutils import RequiresNet
-
-# from net.netconn import NetConn
-
-from termgui import Env, RU, lib
-
 import scratchattach as sa
-
-import os
 
 ARGS = [
     ['[--connect, -c]', 'connect to a host. supply host address.']
@@ -29,10 +30,7 @@ def main(args):
 
     cli = CLI.getcli()
 
-    RequiresProcess(cli)
-
     home = RU.gethome()
-
        
     data = config.readconfig()
     RequiresNet(cli, data['current'], data['users'])
@@ -42,10 +40,10 @@ def main(args):
     us = usr['username']
     ps = usr['password']
 
-
     session = sa.login(us,ps)
 
     if args.connect is not None:
+        cli.awaitret()
         Utils.clrscreen()
 
         try:
@@ -129,7 +127,7 @@ def main(args):
             screen.hide()
 
             Utils.clrscreen()
-            cli.exit()
+            cli.stop()
         
         inp.bind(rc.key.CTRL_X, exit)
 
@@ -141,4 +139,4 @@ def main(args):
 
         # Utils.ssw(Utils.goto(9,9))
     else:
-        cli.exit()
+        return

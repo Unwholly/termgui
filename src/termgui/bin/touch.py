@@ -1,4 +1,6 @@
-from termgui import RU
+from termgui import lib
+
+RU = lib('runutils')
 
 ARGS = [['file', 'file to create/update']]
 

@@ -1,4 +1,6 @@
-from termgui import RU
+from termgui import lib
+
+RU = lib('runutils')
 
 ARGS = [
     ['path', 'Path to directory (required)']
@@ -12,4 +14,4 @@ def main(args):
     if dir.is_dir():
         RU.setcwd(RU.pathrel(path))
     else:
-        RU.error(f'Directory \'{path}\' could not be found')
+        raise Exception(f'Directory \'{path}\' could not be found')
