@@ -16,3 +16,5 @@ def boot():
     app = p / 'termgui'
 
     os.chdir(app)
+
+    return app

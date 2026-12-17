@@ -9,11 +9,12 @@ def findlib(prog:str):
     isdev = '--dev' in sys.argv
     dir = '/lib'
     if isdev:
-        d = Path(f'{Path(__file__).parent}{dir}')
-        # raise ProgramNotFoundError(d)
+        # HACK
+        d = Path(f'{Path(__file__).parent.parent.parent.parent}/termgui-src/src{dir}')
+        # raise Exception(d, __file__)
     else:
         # d = RU.pathabs(dir)
-        d = Path(f'{Path.cwd()}dir')
+        d = Path(f'{Path.cwd()}{dir}')
     if os.path.isdir(d):
         # files = os.listdir(d)
         fn = f'{prog}.py'
