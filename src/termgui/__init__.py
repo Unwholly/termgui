@@ -2,7 +2,7 @@
 # Env = Environ()
 # from .objs import *
 from importlib.metadata import version, PackageNotFoundError
-from .exceptions import *
+# from .exceptions import *
 import warnings
 import scratchattach as sa
 # from .runutils import RU
