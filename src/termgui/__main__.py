@@ -20,7 +20,7 @@ if __name__ == '__main__':
                     with tarfile.open(p, 'r:gz') as tar:
                         tar.extractall(path=root, filter='data')
             else:
-                with tarfile.open(Path(__file__).parent/'termgui-0.0.0.tgz', 'r:gz') as tar:
+                with tarfile.open(Path(__file__).parent/'termgui-0.0.0-dev.2.tgz', 'r:gz') as tar:
                     tar.extractall(path=root, filter='data')
     else:
         # if '--dev' in sys.argv:
