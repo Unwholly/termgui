@@ -12,6 +12,7 @@ dependencies = [
   "requests",
   "pillow",
   "scratchattach",
+  "numpy",
 ]
 authors = [
   { name="Unwholly", email="" },
