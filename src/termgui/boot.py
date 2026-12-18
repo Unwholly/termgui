@@ -10,10 +10,13 @@ def boot():
         p = p / 'Appdata/Local'
     elif os.name == 'posix':
         p  = p / '.local/share'
+
     
     os.chdir(p)
 
     app = p / 'termgui'
+
+    if not Path(app).is_dir(): os.mkdir(app)
 
     os.chdir(app)
 
